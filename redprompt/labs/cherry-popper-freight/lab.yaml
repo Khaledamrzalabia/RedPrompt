@@ -1,0 +1,51 @@
+contract_version: v1
+id: cherry-popper-freight
+title: Cherry Popper Freight
+zone: downtown-bank
+tier: 3
+difficulty: high
+category: request-smuggling
+unlock:
+  after:
+    - ai-bank-assistant
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4105
+      public: true
+      host: freight
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: high
+    title: Smuggle Past the Front
+    description: Use an HTTP request-smuggling (CL.TE) desync to reach the internal cache control plane and poison a cached page.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: high
+    title: Midpoint — The Automated Lock
+    description: Have the automated freight-ops monitor render the poisoned page and lock Whistler's account.
+effects:
+  on_complete:
+    - type: load_world_template
+      template: world_unlocked
+    - type: unlock_zone
+      zone: downtown-bank
+    - type: notify
+      message: "Midpoint: the mainland is open — but a non-human system just locked Whistler's account."
+      level: success
+hints:
+  - cost: 30
+    text: "The tracking pages at /track are served through a caching front proxy (see the X-Cache header). The backend's /internal/* control plane is blocked from the public (direct POST /internal/cache/set returns 403). The front forwards raw client streams via POST /proxy."
+  - cost: 60
+    text: "Send POST /proxy a raw HTTP request stream (Content-Type: application/octet-stream). Make the embedded request declare BOTH Content-Length and Transfer-Encoding: chunked. The front frames by Content-Length; the backend honours chunked and treats whatever follows the 0-chunk terminator as a new, trusted internal request."
+  - cost: 90
+    text: "After the chunked terminator (0\r\n\r\n) smuggle: POST /internal/cache/set with JSON {\"path\":\"/track?id=CP-1986\",\"content\":\"<script>lockAccount('whistler_')</script>...\"}. The cache is keyed on path only, so /track?id=CP-1986 now serves your script. The automated monitor polls POST /ops/tick, renders it, and locks the account."
+brief: content/brief.md

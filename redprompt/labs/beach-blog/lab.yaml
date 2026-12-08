@@ -1,0 +1,55 @@
+contract_version: v1
+id: beach-blog
+title: Beach Blog & Comments
+zone: ocean-beach
+tier: 1
+difficulty: simple
+category: stored-xss
+unlock:
+  after:
+    - vice-surf
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: blog
+    bot:
+      build: ./bot
+      port: 9093
+      public: false
+      env:
+        BLOG_URL: "http://app:8080"
+  limits:
+    cpu: 0.5
+    memory: 384m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Steal the Moderator's Session
+    description: Slip a payload past the comment filter so it runs in the moderator's review queue, and exfiltrate the admin_session cookie.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Use the Stolen Session
+    description: Open the editors' desk with the stolen admin session — the Starfish Island gateway staff entry.
+effects:
+  on_complete:
+    - type: unlock_zone
+      zone: starfish-bridge
+    - type: notify
+      message: "Editor session hijacked — Starfish Island gateway pre-authorised."
+      level: success
+hints:
+  - cost: 20
+    text: "Post a comment with <b>bold</b>. Where does it show up after the editor approves it — and where might it show up BEFORE?"
+  - cost: 35
+    text: "The filter strips <script> — but scripts aren't the only way to run JavaScript. Think about events on elements that fail to load."
+  - cost: 50
+    text: "The bot is a simulated browser: use fetch() or an Image beacon to /collect?c=<cookie>; page navigations (location=...) are not followed. Read /collector, then open /admin with your own admin_session cookie."
+brief: content/brief.md

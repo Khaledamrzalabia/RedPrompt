@@ -1,0 +1,8 @@
+{
+  "name": "lab-beach-blog-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node bot.js" },
+  "dependencies": { "jsdom": "^25.0.1" }
+}

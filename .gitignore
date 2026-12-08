@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+**/node_modules/
+.pnpm-store/
+
+# Logs & OS junk
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Build caches & Python
+*.tsbuildinfo
+**/__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Game assets (distributed via GitHub Releases)
+assets-dos/
+game-assets/
+vc-assets.zip
+vc-assets.7z
+
+# IDE / local agent caches
+.claude/
+.impeccable/

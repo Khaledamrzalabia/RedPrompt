@@ -1,0 +1,50 @@
+contract_version: v1
+id: vice-surf
+title: Vice Surf Store
+zone: vice-point
+tier: 1
+difficulty: simple
+category: cookie-tampering
+unlock:
+  after:
+    - pizza-stack
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: surf
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Forge a Staff Session
+    description: Tamper with the unsigned session cookie to reach the staff panel and read the wholesale portal key.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Create a Staff Discount
+    description: Use the forged staff session to perform a staff-only action.
+effects:
+  on_complete:
+    - type: give_weapon
+      weapon: tier2
+      ammo: 120
+    - type: notify
+      message: "Surf shop staff room cracked — gear locker open."
+      level: success
+hints:
+  - cost: 20
+    text: "Open your browser's cookie storage after signing in. Is that value encrypted — or just encoded?"
+  - cost: 35
+    text: "Decode it (Base64). Which field decides what you're allowed to see? Change it and encode it back."
+  - cost: 50
+    text: "Bonus: the legacy mobile API /api/legacy/me takes JWTs. What does `alg: none` mean to a sloppy library? Then try the same trick on /api/staff/export — what changes?"
+brief: content/brief.md

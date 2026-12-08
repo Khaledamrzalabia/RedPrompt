@@ -1,0 +1,16 @@
+http:
+  middlewares:
+    rp-gateway:
+      forwardAuth:
+        address: "http://runtime:5070/gateway/verify"
+        trustForwardHeader: true
+        authResponseHeaders:
+          - "X-RedPrompt-User"
+          - "X-RedPrompt-Instance"
+    # Lab pages load inside the game's laptop iframe. The game page is cross-origin isolated
+    # (COEP require-corp), so every embedded lab document must opt in with these headers.
+    rp-embed:
+      headers:
+        customResponseHeaders:
+          Cross-Origin-Embedder-Policy: "require-corp"
+          Cross-Origin-Resource-Policy: "cross-origin"

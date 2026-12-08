@@ -1,0 +1,52 @@
+contract_version: v1
+id: pole-position
+title: Pole Position Club
+zone: ocean-beach
+tier: 1
+difficulty: simple
+category: broken-access-control
+unlock:
+  after:
+    - lifeguard-hq
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: poleposition
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Forced Browsing into Management
+    description: Reach the club management panel the UI hides from you and read the cash-office override code.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Comp Yourself House Credit
+    description: Execute a management-only action (issuing house credit) from a non-admin session.
+effects:
+  on_complete:
+    - type: add_money
+      amount: 1000
+    - type: spawn_vehicle
+      model: sabreturbo
+      near_player: true
+    - type: notify
+      message: "Pole Position's office is yours — Diaz's Sabre Turbo is out back. +$1,000"
+      level: success
+hints:
+  - cost: 20
+    text: "There's no admin login — but there is an admin. Read the site's JavaScript."
+  - cost: 35
+    text: "The UI hides links. Does the server ever ask who you are on /admin?"
+  - cost: 50
+    text: "Who decides your role on /reservations? Try telling the server yourself. Then open a member file and press the button."
+brief: content/brief.md

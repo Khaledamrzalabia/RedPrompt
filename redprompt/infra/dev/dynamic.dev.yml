@@ -1,0 +1,15 @@
+# Dev-only: Core and runtime run on the host (node), so Traefik reaches the gateway via host.docker.internal.
+http:
+  middlewares:
+    rp-gateway:
+      forwardAuth:
+        address: "http://host.docker.internal:5070/gateway/verify"
+        trustForwardHeader: true
+        authResponseHeaders:
+          - "X-RedPrompt-User"
+          - "X-RedPrompt-Instance"
+    rp-embed:
+      headers:
+        customResponseHeaders:
+          Cross-Origin-Embedder-Policy: "require-corp"
+          Cross-Origin-Resource-Policy: "cross-origin"

@@ -1,0 +1,105 @@
+services:
+  traefik:
+    image: traefik:v3.6  # v3.2 cannot talk to Docker Engine 29 (min API 1.44)
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
+    networks:
+      - edge
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-redprompt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-redprompt_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-redprompt}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - core-internal
+
+  core:
+    build:
+      context: ..
+      dockerfile: apps/core/Dockerfile
+    environment:
+      PORT: "5050"
+      DATABASE_URL: postgres://${POSTGRES_USER:-redprompt}:${POSTGRES_PASSWORD:-redprompt_dev}@postgres:5432/${POSTGRES_DB:-redprompt}
+    depends_on:
+      - postgres
+    networks:
+      - edge
+      - core-internal
+      - events
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.redprompt-core.rule=Host(`app.lvh.me`)"
+      - "traefik.http.services.redprompt-core.loadbalancer.server.port=5050"
+
+  runtime:
+    build:
+      context: ..
+      dockerfile: apps/runtime/Dockerfile
+    environment:
+      PORT: "5070"
+      # Provision returns only once Traefik routes the new lab host (see waitForEdgeRoute).
+      RP_EDGE_URL: http://traefik
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - core-internal
+      - edge
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    networks:
+      - edge
+
+  # Shared LLM backend for AI Red Teaming labs (needs: [ollama]). ONE model for all players.
+  # Weights must already be on the volume (labs have no internet): see important-things.md D14.
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - ollama-net
+
+  # Hosted-model option (RP_LLM_BACKEND=api): the ONLY container with internet + API key. Labs reach it on internal llm-net.
+  # Set LLM_API_KEY (+ LLM_PROVIDER=anthropic|openai, LLM_MODEL) in infra/.env. See important-things.md D19.
+  llm-gateway:
+    build: ./llm-gateway
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_PER_MINUTE: ${LLM_PER_MINUTE:-60}
+    read_only: true
+    cap_drop: [ALL]
+    networks:
+      - llm-net
+      - egress
+
+networks:
+  llm-net:
+    name: llm-net
+    internal: true
+  egress:
+    name: egress
+  ollama-net:
+    name: ollama-net
+    internal: true
+  edge:
+    name: edge
+  core-internal:
+    name: core-internal
+    internal: true
+  events:
+    name: events
+    internal: true
+
+volumes:
+  pg_data:
+  ollama_models:

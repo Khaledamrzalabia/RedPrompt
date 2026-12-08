@@ -1,0 +1,49 @@
+contract_version: v1
+id: lifeguard-hq
+title: Lifeguard HQ Staff Portal
+zone: ocean-beach
+tier: 1
+difficulty: simple
+category: security-misconfiguration
+unlock:
+  after:
+    - washington-beach-store
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: lifeguard
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Debug Console Left On
+    description: Get into the staff portal and read the runtime secret dumped by the production debug console.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Take Over the Beach PA
+    description: Use the admin session to publish a beach-status alert on the public site.
+effects:
+  on_complete:
+    - type: notify
+      message: "Lifeguard HQ owned — you control the beach PA. Crew list exported."
+      level: success
+    - type: add_money
+      amount: 250
+hints:
+  - cost: 20
+    text: "The login page tells you more than it should. Try a username that surely exists on every install."
+  - cost: 35
+    text: "Someone at Ocean View Hotel left a note about these bootstrap creds."
+  - cost: 50
+    text: "Admins get an extra link in the footer. Frameworks in debug mode love to print their environment."
+brief: content/brief.md

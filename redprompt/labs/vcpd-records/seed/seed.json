@@ -1,0 +1,8 @@
+{
+  "initialized": true,
+  "lab": "vcpd-records",
+  "officers": ["VCPD-101", "VCPD-204"],
+  "warrant": "VCPD-1986",
+  "sealed_case": "VCPD-1986-W",
+  "public_cases": ["VCPD-1984-114", "VCPD-1985-207", "VCPD-1986-031"]
+}

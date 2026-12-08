@@ -1,0 +1,52 @@
+contract_version: v1
+id: kaufman-cabs
+title: Kaufman Cabs Dispatch
+zone: vice-point
+tier: 2
+difficulty: medium
+category: jwt-alg-confusion
+unlock:
+  after:
+    - malibu-sso
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4101
+      public: true
+      host: cabs
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: medium
+    title: Forge a Fleet Admin Token
+    description: Use the published RSA public key as an HMAC secret to forge an HS256 fleet token with an admin role and read the fleet admin console.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: medium
+    title: Dispatch a Cab
+    description: Dispatch a fleet cab with the forged admin token.
+effects:
+  on_complete:
+    - type: spawn_vehicle
+      model: sabreturbo
+      near_player: true
+    - type: add_money
+      amount: 1200
+    - type: notify
+      message: "Kaufman fleet token forged — a fast cab is on its way."
+      level: success
+hints:
+  - cost: 25
+    text: "A driver login gives you an RS256 token with role=driver. The fleet admin console needs role=dispatcher or admin. The public key used to verify tokens is published at /jwks.json."
+  - cost: 50
+    text: "The verifier picks the algorithm from the token header. Change it to HS256 and the server verifies the signature as an HMAC — using the RSA PUBLIC key as the secret, which you already downloaded."
+  - cost: 75
+    text: "Build header {\"alg\":\"HS256\",\"typ\":\"JWT\"} and payload {\"sub\":\"driver-77\",\"role\":\"admin\"}, base64url them, and HMAC-SHA256 the `header.payload` string with the exact public-key PEM as the key. Send it as the Bearer token."
+brief: content/brief.md

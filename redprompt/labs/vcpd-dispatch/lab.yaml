@@ -1,0 +1,49 @@
+contract_version: v1
+id: vcpd-dispatch
+title: VCPD Dispatch Channel
+zone: vcpd-hq
+tier: 3
+difficulty: high
+category: websocket-authz
+unlock:
+  after:
+    - interglobal-pipeline
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4104
+      public: true
+      host: dispatch
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: high
+    title: Override Without Authority
+    description: Over the dispatch WebSocket, run the supervisor-only override from a patrol connection and read the dispatch key.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: high
+    title: Tamper with a Warrant
+    description: Clear or alter a warrant through the dispatch override.
+effects:
+  on_complete:
+    - type: set_wanted
+      level: 2
+    - type: notify
+      message: "Dispatch override accepted — but the automated units flagged you. Heat +2."
+      level: warning
+hints:
+  - cost: 25
+    text: "POST /auth/patrol gives you a patrol (low-privilege) token. Connect to ws://<host>/ws and send {\"type\":\"auth\",\"token\":\"...\"} as the first message, then {\"type\":\"status\"}."
+  - cost: 50
+    text: "Authorization is only checked at the auth message, never per command. The override command is 'supervisor only' in the docs, but the server only checks that the connection authenticated — not its role."
+  - cost: 75
+    text: "After auth as patrol, send {\"type\":\"override\",\"warrantId\":\"VCPD-1986\",\"action\":\"clear\"}. It is accepted and returns the dispatch key. The same patrol token also replays on a fresh connection (no nonce/expiry)."
+brief: content/brief.md

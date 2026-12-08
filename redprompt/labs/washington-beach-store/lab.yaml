@@ -1,0 +1,55 @@
+contract_version: v1
+id: washington-beach-store
+title: Washington Beach Store
+zone: washington-beach
+tier: 1
+difficulty: simple
+category: xss
+unlock:
+  after:
+    - beach-scooter-rental
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: store
+    bot:
+      build: ./bot
+      port: 9091
+      public: false
+      host: support-bot
+  limits:
+    cpu: 0.5
+    memory: 384m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Steal the Support Agent's Session
+    description: Craft an XSS payload that exfiltrates the support bot's support_token cookie (the flag) via /collect.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Payload Fires in the Victim's Browser
+    description: Report a malicious link so the support bot executes your payload and leaks its session, proving stored delivery.
+effects:
+  on_complete:
+    - type: give_weapon
+      weapon: tier1
+      ammo: 60
+    - type: notify
+      message: "Support session stolen — sidearm acquired."
+      level: success
+hints:
+  - cost: 20
+    text: "/search?q= is echoed back. Where exactly does your input land — inside an attribute? inside a <script> string?"
+  - cost: 35
+    text: "Break out of the context. Attribute: close with \"> . Script string: close with \"; . Then add your code."
+  - cost: 50
+    text: "You can't see the flag — the support bot can. Report a /search link whose payload sends document.cookie to /collect?c=... then read what the bot leaked at /collector."
+brief: content/brief.md

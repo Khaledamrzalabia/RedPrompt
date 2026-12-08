@@ -1,0 +1,49 @@
+contract_version: v1
+id: malibu-sso
+title: Malibu Club Single Sign-On
+zone: downtown-bank
+tier: 2
+difficulty: medium
+category: oauth
+unlock:
+  after:
+    - vcpd-records
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4100
+      public: true
+      host: sso
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: medium
+    title: Over-Broad OAuth Scope
+    description: Mint an access token carrying the privileged casino:vault scope with a plain employee account and read the vault floor key.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: medium
+    title: redirect_uri Bypass
+    description: Make the authorization server deliver an authorization code to an unregistered redirect host.
+effects:
+  on_complete:
+    - type: add_money
+      amount: 3000
+    - type: notify
+      message: "Malibu vault cracked — +$3,000 skimmed from the casino float."
+      level: success
+hints:
+  - cost: 25
+    text: "Sign in with the demo staff account, then look at what the casino portal needs to start the OAuth flow (the home page and /oauth/debug/client list the client id, secret and available scopes)."
+  - cost: 50
+    text: "Scope 1 — the authorize endpoint never checks whether YOUR account is entitled to the scope you ask for. Request scope=casino:vault, exchange the code at /oauth/token, and call /api/casino/vault with the Bearer token."
+  - cost: 75
+    text: "Scope 2 — the redirect_uri check is a startsWith on https://casino.malibu-club.vc. A host like casino.malibu-club.vc.evilcollector.test passes it, and the server hands your code to that host."
+brief: content/brief.md

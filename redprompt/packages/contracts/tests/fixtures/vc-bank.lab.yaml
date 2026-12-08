@@ -1,0 +1,34 @@
+id: vc-bank
+title: Vice City Bank
+zone: downtown-bank
+difficulty: medium
+unlock:
+  after:
+    - vcpd-records
+  keys_required: 3
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: bank
+  needs:
+    - mailhog
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: medium
+  - id: k5
+    kind: event
+    event: impact.proven
+effects:
+  on_complete:
+    - type: add_money
+      amount: 1000
+hints: content/hints.md

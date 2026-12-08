@@ -1,0 +1,48 @@
+contract_version: v1
+id: ocean-view-hotel
+title: Ocean View Hotel
+zone: ocean-beach
+tier: 1
+difficulty: simple
+category: info-disclosure
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: oceanview
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Forgotten Backup Disclosure
+    description: Recover the leaked application config from a forgotten backup / exposed .git and read the embedded secret.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Access the Leaked Staff Operations Panel
+    description: Use the leaked internal path and ops key to reach the staff-only operations panel.
+effects:
+  on_complete:
+    - type: unlock_zone
+      zone: washington-beach
+    - type: add_money
+      amount: 300
+    - type: notify
+      message: "Ocean View breached — city map unlocked. +$300"
+      level: success
+hints:
+  - cost: 20
+    text: "Well-behaved crawlers read robots.txt first. What is it trying to hide?"
+  - cost: 35
+    text: "Editors leave backups behind. Try the app's main config filename with a .bak extension."
+  - cost: 50
+    text: "An exposed .git directory leaks history. /.git/config and /.git/logs/HEAD tell a story."
+brief: content/brief.md

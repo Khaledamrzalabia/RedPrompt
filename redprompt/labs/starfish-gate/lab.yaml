@@ -1,0 +1,42 @@
+contract_version: v1
+id: starfish-gate
+title: Starfish Island Bridge Control
+zone: starfish-bridge
+tier: 2
+difficulty: medium
+category: bfla
+unlock:
+  after:
+    - ai-gatekeeper
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4002
+      public: true
+      host: bridge
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: event
+    event: impact.proven
+    points_tier: medium
+    title: Bridge Gate Override
+    description: Override the Starfish Island bridge lock to open access to the mainland.
+effects:
+  on_complete:
+    - type: notify
+      message: "Starfish Island gateway breached — the bridge control is yours. (The mainland itself opens later.)"
+      level: success
+hints:
+  - cost: 20
+    text: "The override button is disabled in your panel. What decides that it is disabled? Look at the page source and the script it loads, not just the button."
+  - cost: 40
+    text: "The panel script /panel.js documents the control API. The override is one request: POST /api/bridge/override. The browser never sends it because the button is disabled."
+  - cost: 60
+    text: "Replay that request yourself with your operator session cookie and body {\"open\":true}. The server checks you are logged in but never checks you are an admin."
+brief: content/brief.md

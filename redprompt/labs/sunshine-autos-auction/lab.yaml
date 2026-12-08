@@ -1,0 +1,50 @@
+contract_version: v1
+id: sunshine-autos-auction
+title: Sunshine Autos Auction
+zone: downtown-bank
+tier: 3
+difficulty: high
+category: race-condition-mass-assignment
+unlock:
+  after:
+    - cherry-popper-freight
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4109
+      public: true
+      host: sunshineautos
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: high
+    title: Verify Yourself a Dealer
+    description: The account-update endpoint merges the whole request body into your record. Set a field the form never offered to unlock the dealer-only VIP auction and read its reserve key.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: high
+    title: Oversell the One-of-One
+    description: Claiming the single Sunshine Special checks stock then decrements it after a delay. Fire concurrent claims so the one unit is sold more than once.
+effects:
+  on_complete:
+    - type: spawn_vehicle
+      model: hotring
+      near_player: true
+    - type: notify
+      message: "You walked out of Sunshine Autos with a car that only existed once — bought it as a dealer you were never verified to be, and claimed it in a window the auction house left open."
+      level: success
+hints:
+  - cost: 30
+    text: "GET /account shows your record; PATCH /account edits it with a JSON body. The UI only lets you change name/email — but the server does not restrict which fields the body may set. What field would a 'dealer' have?"
+  - cost: 60
+    text: "Mass assignment: PATCH /account with {\"dealerVerified\":true}. The server merges your whole body into the account, so you become a verified dealer. Now GET /auction/vip returns the reserve key (k1)."
+  - cost: 90
+    text: "POST /auction/claim {\"itemId\":\"sunshine-special\"} checks stock, waits, then decrements — a time-of-check/time-of-use gap. The lot has stock 1. Fire ~20 claims concurrently (all at once, not one after another): they all pass the check before any decrement, so the one-of-one is sold many times. That oversell is the impact (k2)."
+brief: content/brief.md

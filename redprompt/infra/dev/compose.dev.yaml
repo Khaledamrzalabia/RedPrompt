@@ -1,0 +1,38 @@
+# Dev topology (important-things.md D28): only Traefik and the per-instance lab containers run in Docker.
+# Core (:5050) and runtime (:5070) run on the host with node. Start with:
+#   docker compose -f infra/dev/compose.dev.yaml up -d
+services:
+  traefik:
+    image: traefik:v3.6  # v3.2 cannot talk to Docker Engine 29 (min API 1.44)
+    ports:
+      - "80:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ../traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic.dev.yml:/etc/traefik/dynamic.yml:ro
+    networks:
+      - edge
+
+  # Accounts, progress and the resume point survive Core restarts. Published on localhost only.
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: redprompt
+      POSTGRES_PASSWORD: redprompt_dev
+      POSTGRES_DB: redprompt
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pg_dev:/var/lib/postgresql/data
+
+networks:
+  edge:
+    name: edge
+  # Dev-only deviation: NOT internal, so the lab-agent can reach host Core at host.docker.internal:5050.
+  # In the full compose stack this network is internal and Core sits on it.
+  events:
+    name: events
+volumes:
+  pg_dev:

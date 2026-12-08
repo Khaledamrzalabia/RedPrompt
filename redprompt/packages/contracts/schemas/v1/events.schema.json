@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://redprompt.local/schemas/v1/events.schema.json",
+  "title": "RedPrompt Events Contract v1",
+  "description": "Schemas for Lab->Core signed events, Bridge->Core telemetry/acks, and Core->Client WebSocket messages.",
+  "definitions": {
+    "LabEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instance_id", "lab_id", "event", "timestamp", "nonce"],
+      "properties": {
+        "instance_id": { "type": "string", "minLength": 1 },
+        "lab_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$" },
+        "event": { "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+        "timestamp": { "type": "integer", "minimum": 0 },
+        "nonce": { "type": "string", "minLength": 8 },
+        "evidence": { "type": "object" },
+        "signature": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "BridgeTelemetryPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "x", "y", "z", "timestamp"],
+      "properties": {
+        "type": { "const": "telemetry.position" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "timestamp": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "BridgeEffectAck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "effect_id", "status", "timestamp"],
+      "properties": {
+        "type": { "const": "effect.ack" },
+        "effect_id": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["applied", "failed"] },
+        "error": { "type": "string" },
+        "timestamp": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "BridgeInboundMessage": {
+      "oneOf": [
+        { "$ref": "#/definitions/BridgeTelemetryPosition" },
+        { "$ref": "#/definitions/BridgeEffectAck" }
+      ]
+    },
+    "CoreStateMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "payload"],
+      "properties": {
+        "type": { "const": "state" },
+        "payload": {
+          "type": "object",
+          "required": ["user_id", "xp", "money", "wanted", "unlocked_zones"],
+          "properties": {
+            "user_id": { "type": "string", "minLength": 1 },
+            "username": { "type": "string" },
+            "xp": { "type": "integer", "minimum": 0 },
+            "rank": { "type": "string" },
+            "money": { "type": "number", "minimum": 0 },
+            "wanted": { "type": "integer", "minimum": 0, "maximum": 6 },
+            "unlocked_zones": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "active_lab": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "CoreEffectMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "effect_id", "payload"],
+      "properties": {
+        "type": { "const": "effect" },
+        "effect_id": { "type": "string", "minLength": 1 },
+        "payload": { "$ref": "effects.schema.json" }
+      }
+    },
+    "CoreNotifyMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "message"],
+      "properties": {
+        "type": { "const": "notify" },
+        "message": { "type": "string", "minLength": 1 },
+        "level": { "type": "string", "enum": ["info", "success", "warning", "error"] }
+      }
+    },
+    "CoreOutboundMessage": {
+      "oneOf": [
+        { "$ref": "#/definitions/CoreStateMessage" },
+        { "$ref": "#/definitions/CoreEffectMessage" },
+        { "$ref": "#/definitions/CoreNotifyMessage" }
+      ]
+    }
+  }
+}

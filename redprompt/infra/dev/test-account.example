@@ -1,0 +1,3 @@
+# Local dev test player (this machine only), used for live checks of the register/resume flow.
+username=introcheck_0154
+passphrase=local-44052696

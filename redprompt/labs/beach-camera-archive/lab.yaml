@@ -1,0 +1,49 @@
+contract_version: v1
+id: beach-camera-archive
+title: Beach Camera Archive
+zone: ocean-beach
+tier: 1
+difficulty: simple
+category: directory-listing
+unlock:
+  after:
+    - vice-tourism
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: cameras
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: The Forgotten Database Dump
+    description: Browse the open footage directory, download the non-image file and recover the archive admin token.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Hit the Leaked VCPD Sync Endpoint
+    description: Use the endpoint and key leaked in the dump to reach the internal VCPD evidence sync.
+effects:
+  on_complete:
+    - type: unlock_zone
+      zone: vcpd-hq
+    - type: notify
+      message: "Camera archive breached — VCPD evidence sync located."
+      level: success
+hints:
+  - cost: 20
+    text: "The landing page links to /footage/. What does the server show you when there's no index page?"
+  - cost: 35
+    text: "Not every file in a photo folder is a photo. Download the odd one out and read it."
+  - cost: 50
+    text: "The dump lists an internal endpoint and its API key. Also try `strings` on the JPEGs."
+brief: content/brief.md

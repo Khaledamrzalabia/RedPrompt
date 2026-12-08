@@ -1,0 +1,51 @@
+contract_version: v1
+id: interglobal-pipeline
+title: InterGlobal Build Pipeline
+zone: downtown-bank
+tier: 3
+difficulty: high
+category: dependency-confusion
+unlock:
+  after:
+    - vcpr-radio
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4103
+      public: true
+      host: ci
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: high
+    title: Poison the Build
+    description: Publish a higher-versioned public package shadowing the private dependency and exfiltrate the pipeline build secret.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: high
+    title: Code Execution in CI
+    description: Make the build pipeline resolve and execute your public package.
+effects:
+  on_complete:
+    - type: give_weapon
+      weapon: tier3
+    - type: add_money
+      amount: 1500
+    - type: notify
+      message: "InterGlobal pipeline poisoned — build secret exfiltrated, hardware acquired."
+      level: success
+hints:
+  - cost: 25
+    text: "GET /project shows the CMS depends on the private @interglobal/ui-kit. GET /registry/internal?name=@interglobal/ui-kit shows version 1.4.2. The build resolves from the internal AND public registries."
+  - cost: 50
+    text: "The resolver has no preference for the internal source and no ownership check: it installs the HIGHER version. Publish the same name to the public registry with a bigger version via POST /registry/public?name=@interglobal/ui-kit."
+  - cost: 75
+    text: "In the published package set a postinstall that exfiltrates the build secret: body {\"version\":\"9.9.9\",\"postinstall\":{\"run\":\"exfil\",\"collector\":\"<your-id>\"}}. Then POST /build, and read GET /collector?id=<your-id>."
+brief: content/brief.md

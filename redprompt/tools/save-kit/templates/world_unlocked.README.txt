@@ -1,0 +1,494 @@
+GTA Vice City Chain Game Round 29
+100% Complete Final Save
+-------------------------
+1) Description
+2) Installation
+3) Participants
+4) Save File Statistics
+-------------------------
+1) Description:
+
+The GTA Vice City Chain Game is a Forum-Based Relay Game for the 2002 Rockstar Game, Grand Theft Auto Vice City. 
+
+The Chain Game, which is hosted and played on GTAForums.com, works by Forum Members taking turns to download the save file, make a contribution and then reupload it and post it to allow for another player to come along and take a turn. 
+
+The ultimate goal of each GTA Vice City Chain Game Round is to work as a team to complete Grand Theft Auto Vice City "from Zero to Hero": from the very beginning to the very end and, eventually, achieve 100% completion.
+
+--------------------------
+2) Installation:
+There are important Save File Differences that need to be noted so that you can choose a Save File which will be compatible with your version of the game. The Steam Version of GTA Vice City has a slighlty altered Save File Format compared to all other versions of the game on PC. These differences mean that using a Retail (DVD) Save on the Steam Version of the game will start a new game when loaded rather than loading the actual save file, and that using a Steam Version Save on a Retail Game would result in a Crash.
+
+We have taken into account that the Chain Game will have a range of players, and a range of different people downloading our save files, each potentially using a different version of the game than each other. As a result, the Zip File contains two different Save Files - One that will only work on a Retail (DVD) Version of the game, and one that will only work on a Steam Version of the game.
+
+'GTAVCSf1.b' will only work on a Retail (DVD) version of GTA Vice City.
+'GTAVCsf2.b' will only work on a Steam version of GTA Vice City.
+
+To Install the Save File:
+
+- Unzip the Save File that is compatible with your game.
+
+- Place the file into the 'GTA Vice City User Files' folder which is located in the 'Documents' folder on your computer.
+
+Note: You can change the save slot that your chosen save file corresponds to by changing the number '1' in the save file name to a number of your choice (Between 1 and 8).
+
+--------------------------
+3) Participants:
+The GTA Vice City Chain Game Round 29 was an event that lasted from Monday 5th February 2018 at 20:00 UTC until Monday 12th February 2018 at 22:20 UTC.
+
+The following GTAForums.com Members took part in the round, contributing towards the 100% Completion of the game:
+
+123robot
+DT-boy
+GTAKid667
+MrMateczko
+oscareczek
+Parik
+TheAgniesia22
+TubewayArmy
+
+--------------------------
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+			GTA VICE CITY STATS
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+
+LAST MISSION PASSED: Keep your Friends Close...
+DATE: 02/15/18
+
+
+Criminal rating:  Hitman (5167)
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Percentage completed
+100%
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Mission attempts
+88
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Playing Time
+ 17:43
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Days passed in game
+80
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Safehouse visits
+143
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Rampages passed
+  35 out of 35
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Hidden Packages found
+  100 out of 100
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+People you've wasted
+2113
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+People wasted by others
+186
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Road Vehicles destroyed
+208
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Boats destroyed
+20
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Planes & Helicopters destroyed
+20
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Tires popped with gunfire
+81
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Total number of wanted stars attained
+265
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Total number of wanted stars evaded
+167
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Times busted
+0
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Hospital visits
+0
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Number of headshots
+56
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Daily police spending
+$67436.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Least favorite gang
+
+
+Biker gang
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Gang members wasted
+1099
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Criminals wasted
+145
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Kgs of explosives used
+107
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Bullets fired
+11997
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Bullets that hit
+5044
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Accuracy
+42%
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Dist. traveled on foot (miles)
+61.59
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Dist. traveled by car (miles)
+411.61
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Dist. traveled by bike (miles)
+127.89
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Dist. traveled by boat (miles)
+8.48
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Dist. traveled by golf cart (miles)
+3.38
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Dist. traveled by helicopter (miles)
+59.61
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Total distance traveled (miles)
+672.56
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Max. INSANE Jump dist. (m)
+139.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Max. INSANE Jump height (m)
+22.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Max. INSANE Jump flips
+2
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unique Jumps completed
+  36 out of 36
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Max. INSANE Jump rotation
+688º
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Best INSANE stunt so far
+
+
+Double insane stunt
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Longest Wheelie time (secs)
+0
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Longest Wheelie distance (m)
+0.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Longest Stoppie time (secs)
+0
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Longest Stoppie distance (m)
+0.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Longest 2 wheels time (secs)
+2
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Longest 2 wheels distance (m)
+23.97
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Criminals killed on Vigilante Mission
+78
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Highest Vigilante Mission level
+12
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Passengers dropped off
+105
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Cash made in taxi
+$33066.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+People saved in an Ambulance
+78
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Highest Paramedic Mission level
+12
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Total fires extinguished
+78
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fire Truck Mission level 
+12
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Stores Knocked Off
+  15 out of 15
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Assassination Contracts Completed
+  5 out of 5
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Photographs Taken
+3
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Pizza's Delivered
+55
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+'Ice Cream' Sold
+50
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Best Percentage of hits for Shooter
+90
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'Alloy Wheels Of Steel'
+ 1:29
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'The Driver'
+ 2:06
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time in Dirt Ring
+ 3:53
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on RC Plane Race
+ 2:11
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on RC Car Race
+ 2:28
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on RC helicopter Pickup
+ 4:24
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'Terminal Velocity'
+ 0:48
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'Ocean Drive'
+ 0:53
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'Border Run'
+ 1:31
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'Capital Cruise'
+ 1:42
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'Tour!'
+ 2:06
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'V.C. Endurance'
+ 4:05
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on Downtown Chopper Checkpoint
+ 2:06
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on Ocean Beach Chopper Checkpoint
+ 1:49
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on Vice Point Chopper Checkpoint
+ 1:33
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on Little Haiti Chopper Checkpoint
+ 1:41
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'PCJ Playground'
+ 1:49
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'Trial By Dirt'
+ 2:13
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time on 'Test Track'
+ 2:13
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time for 'Cone Crazy'
+ 0:11
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time for Checkpoint Charlie
+ 1:53
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Highest score for Shooter
+92
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Number of drug deals made
+50
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Hotring Best Result
+1
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest time in Hotring
+ 3:36
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fastest lap time in Hotring
+15.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Flight hours
+ 0:02
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Longest time in bloodring (secs)
+60
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fishes Fed
+0
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Most Favorite Radio Station
+
+
+WAVE 103
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Least Favorite Radio Station
+
+
+KCHAT
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Sprayings
+18
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Weapon Budget
+$430.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Fashion Budget
+$1810.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Property Budget
+$441500.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Auto Repair and Painting Budget
+$1700.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Property Destroyed
+$1171106.00
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Property Owned
+15
+
+The Malibu
+
+Print Works
+
+Film Studio
+
+Ice Cream Factory
+
+Car Showroom
+
+Taxi Company
+
+Boatyard
+
+Pole Position Club
+
+3321 Vice Point
+
+Links View Apartment
+
+El Swanko Casa
+
+1102 Washington Street
+
+Ocean Heights Apartment
+
+Skumole Shack
+
+Hyman Condo
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Highest media attention
+72
+
+Vaguely interesting
+
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-

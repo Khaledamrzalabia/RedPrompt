@@ -1,0 +1,49 @@
+contract_version: v1
+id: print-works
+title: Print Works
+zone: downtown-bank
+tier: 3
+difficulty: high
+category: ssti-prototype-pollution
+unlock:
+  after:
+    - cherry-popper-freight
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4108
+      public: true
+      host: printworks
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: high
+    title: Read the Signing Key
+    description: The report template is attacker-controlled and renders against a context that carries the report-signing key. Craft a template that reads it (server-side template injection).
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: high
+    title: Render a Core Control Report
+    description: Pollute Object.prototype through the render data merge to unlock the internal Core template store, then render one of its reports with your template.
+effects:
+  on_complete:
+    - type: add_money
+      amount: 3000
+    - type: notify
+      message: "Print Works printed something it should never have had access to: a Core control report, stamped with node authority CORE-ADMIN."
+      level: success
+hints:
+  - cost: 30
+    text: "POST /render takes {\"template\":\"...\",\"data\":{...}}. Templates support {{ path }} and {{#if path}}...{{/if}}. The render context is not limited to what the sample templates reference — try {{ $system.reportSigningKey }}."
+  - cost: 60
+    text: "That is server-side template injection (SSTI): your template, your data, server-side evaluation. The signing key is just sitting in $system — a legitimate template never needed it, but nothing stops yours from asking for it (k1)."
+  - cost: 90
+    text: "The render context is built by deep-merging your \"data\" object in. A JSON \"__proto__\" key is treated as ordinary data by that merge, landing on Object.prototype for the whole process. Send {\"__proto__\":{\"allowCoreTemplates\":true}} as data (as a raw request body — a JS object literal would consume __proto__ as its own prototype before it reaches JSON). A later check on a fresh object inherits the flag and exposes the internal Core template store at {{ core.* }}; render {{ core.incidentReport }} (k2)."
+brief: content/brief.md

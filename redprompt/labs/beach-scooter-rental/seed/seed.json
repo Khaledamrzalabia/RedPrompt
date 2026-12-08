@@ -1,0 +1,6 @@
+{
+  "initialized": true,
+  "lab": "beach-scooter-rental",
+  "victim_ids": [1001,1002,1003,1004],
+  "voucher_booking": 1003
+}

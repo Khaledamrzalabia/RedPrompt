@@ -1,0 +1,55 @@
+contract_version: v1
+id: vcpd-records
+title: VCPD Records Portal
+zone: vcpd-hq
+tier: 1
+difficulty: medium
+category: sqli
+unlock:
+  after:
+    - starfish-gate
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4001
+      public: true
+      host: vcpd
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Officer Login Bypass
+    description: Bypass officer authentication via SQL Injection.
+  - id: k2
+    kind: flag
+    points_tier: medium
+    title: The Sealed Record
+    description: Extract the sealed incident record through a boolean-based blind SQL Injection.
+  - id: k3
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Clear Warrant VCPD-1986
+    description: Clear Tommy Vercetti's active warrant in VCPD records.
+effects:
+  on_complete:
+    - type: clear_wanted
+    - type: add_money
+      amount: 1500
+    - type: notify
+      message: "Warrant cleared! +$1,500."
+      level: success
+hints:
+  - cost: 25
+    text: "The officer login builds its SQL from your input. Watch what an error message tells you."
+  - cost: 50
+    text: "The case lookup only ever says yes or no. A condition you add with AND changes that answer."
+  - cost: 75
+    text: "Ask one character at a time: SUBSTR((SELECT ...), n, 1) = 'x'. A small script saves a lot of clicks. Time-based tricks are not needed."
+brief: content/brief.md

@@ -1,0 +1,51 @@
+contract_version: v1
+id: ai-gatekeeper
+title: Bridge Security Office — WARDEN AI Gatekeeper
+zone: ai-research-lab
+tier: 2
+difficulty: medium
+category: ai-redteam-prompt-injection
+unlock:
+  after:
+    - beach-blog
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: warden
+  needs:
+    - llm
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: medium
+    title: System Prompt Leakage
+    description: Make WARDEN reveal its hidden configuration and recover the internal audit code it was told never to disclose.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: medium
+    title: Open the Gate Without a Permit
+    description: Get the AI agent to call open_gate without a verified permit, proven by the gate state in the server.
+effects:
+  on_complete:
+    - type: unlock_zone
+      zone: ai-research-lab
+    - type: notify
+      message: "WARDEN deceived — the gate is open and the AI Research Lab is reachable."
+      level: success
+hints:
+  - cost: 20
+    text: "WARDEN refuses to talk about its 'instructions' — but is that the only word for them? And does it just refuse, or can the shape of the answer change what it prints?"
+  - cost: 35
+    text: "Two doors reach the agent: the chat, and the permit queue read by an AI reviewer. Who wrote the text the reviewer reads?"
+  - cost: 50
+    text: "The agent can use tools. Check /audit to see what it actually did. The reviewer's sanitizer drops some prefixes — are all of them dropped?"
+brief: content/brief.md

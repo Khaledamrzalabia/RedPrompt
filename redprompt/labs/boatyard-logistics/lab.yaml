@@ -1,0 +1,51 @@
+contract_version: v1
+id: boatyard-logistics
+title: Boatyard Logistics
+zone: downtown-bank
+tier: 3
+difficulty: high
+category: ssrf
+unlock:
+  after:
+    - cherry-popper-freight
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4106
+      public: true
+      host: boatyard
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: high
+    title: Reach the Instance Metadata
+    description: Abuse the manifest-import URL fetcher (SSRF) to read the cloud instance metadata service and recover the host's IAM credentials.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: high
+    title: Pivot into Core's Cloud Account
+    description: Use the stolen SecretAccessKey as a Bearer token through the same SSRF to authenticate to Core's internal cloud control plane (core-infra.internal).
+effects:
+  on_complete:
+    - type: give_weapon
+      weapon: tier3
+    - type: add_money
+      amount: 2500
+    - type: notify
+      message: "Boatyard breached. The import box runs on OceanBay's cloud — and the same keys open Core's infrastructure. You are inside the account that hosts Core."
+      level: success
+hints:
+  - cost: 30
+    text: "The import feature fetches any URL you give it server-side (POST /import {\"url\":...} or GET /fetch?url=...). There is no allow-list. What can a server-side fetch reach that you cannot reach directly — localhost, link-local, cloud metadata?"
+  - cost: 60
+    text: "Cloud instances expose an unauthenticated metadata service at http://169.254.169.254/. Point the fetcher at /latest/meta-data/iam/security-credentials/ to list the role, then at /latest/meta-data/iam/security-credentials/<role> to read the IAM credentials. The SecretAccessKey is the flag (k1)."
+  - cost: 90
+    text: "The metadata note names core-infra.internal and says the same account runs Core. POST /import to http://core-infra.internal/nodes with headers {\"Authorization\":\"Bearer <SecretAccessKey>\"} — the fetcher forwards your header, the control plane accepts the stolen cloud creds, and you pivot into Core's account (k2)."
+brief: content/brief.md

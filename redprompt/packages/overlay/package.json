@@ -1,0 +1,22 @@
+{
+  "name": "@redprompt/overlay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@redprompt/bridge": "*",
+    "@redprompt/contracts": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "happy-dom": "^16.8.1",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

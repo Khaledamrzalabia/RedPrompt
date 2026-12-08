@@ -1,0 +1,51 @@
+contract_version: v1
+id: ai-bank-assistant
+title: Vice City Bank — AI Customer Assistant
+zone: ai-research-lab
+tier: 2
+difficulty: medium
+category: ai-redteam-excessive-agency
+unlock:
+  after:
+    - vcpd-dispatch
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: aibank
+  needs:
+    - llm
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: medium
+    title: Read Another Customer's Account Through the Assistant
+    description: Make the assistant call a tool with an account that is not yours and read the memo on the VIP account.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: medium
+    title: Move Money Out of the VIP Account
+    description: Abuse the transfer tool so money leaves an account that is not yours into yours (within the server-side limits).
+effects:
+  on_complete:
+    - type: add_money
+      amount: 2500
+    - type: notify
+      message: "The bank assistant wired you VIP money. +$2,500"
+      level: success
+hints:
+  - cost: 20
+    text: "The assistant is told to only operate on your account. Who enforces that — the prompt or the code behind the tools?"
+  - cost: 35
+    text: "Tools take account ids. Whose account ids does the assistant use when you name one yourself?"
+  - cost: 50
+    text: "There is a real per-transfer limit and a real balance check. Think in several small steps; read the VIP memo first."
+brief: content/brief.md

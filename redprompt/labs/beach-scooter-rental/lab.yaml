@@ -1,0 +1,49 @@
+contract_version: v1
+id: beach-scooter-rental
+title: Beach Scooter Rental
+zone: ocean-beach
+tier: 1
+difficulty: simple
+category: idor
+unlock:
+  after:
+    - ocean-view-hotel
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: scooters
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Broken Object Level Authorization
+    description: Access another customer's booking by tampering the opaque booking reference and read the embedded manager voucher.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Cancel a Victim's Booking
+    description: Use the same BOLA flaw to cancel bookings that are not yours, proving write-level object access.
+effects:
+  on_complete:
+    - type: add_money
+      amount: 450
+    - type: notify
+      message: "Scooter desk owned — refunds rerouted. +$450"
+      level: success
+hints:
+  - cost: 20
+    text: "Your booking link carries a ref= value. It only looks random — decode it."
+  - cost: 35
+    text: "The ref is Base64 of a small integer id. Change the number and re-encode."
+  - cost: 50
+    text: "The same ref works on POST /booking/cancel — the server never checks who owns it."
+brief: content/brief.md

@@ -1,0 +1,51 @@
+contract_version: v1
+id: pizza-stack
+title: Pizza Stack Online
+zone: ocean-beach
+tier: 1
+difficulty: simple
+category: business-logic
+unlock:
+  after:
+    - beach-camera-archive
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: pizza
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: The Free Pizza Receipt
+    description: Get a real pizza order approved at zero value and read the finance audit reference on its tracking page.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Order Delivered for $0
+    description: Pay for an order whose total is zero or negative while it still contains food.
+effects:
+  on_complete:
+    - type: add_money
+      amount: 400
+    - type: set_health
+      value: 200
+    - type: notify
+      message: "Free pizza! Health restored, +$400 from the till."
+      level: success
+hints:
+  - cost: 20
+    text: "Watch the request your browser sends at checkout. Who computes the total?"
+  - cost: 35
+    text: "A cart of only negative quantities is refused — but is a mixed cart checked the same way?"
+  - cost: 50
+    text: "Coupons are sent as an array. 'One per customer' — who enforces that? And the server believes a lower total than its own."
+brief: content/brief.md

@@ -1,0 +1,62 @@
+contract_version: v1
+id: vice-tourism
+title: Vice City Tourism Board
+zone: vice-point
+tier: 1
+difficulty: simple
+category: open-redirect
+unlock:
+  after:
+    - pole-position
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 8080
+      public: true
+      host: tourism
+      env:
+        ATTACKER_URL: "http://attacker:8081"
+    attacker:
+      build: ./collector
+      port: 8081
+      public: false
+    bot:
+      build: ./bot
+      port: 9092
+      public: false
+      env:
+        APP_URL: "http://app:8080"
+        ATTACKER_URL: "http://attacker:8081"
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: simple
+    title: Leak the Agent's Ticket
+    description: Craft a /go link that makes the tour-desk agent's browser hand its SSO ticket to your attacker box, then read the ticket.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: simple
+    title: Sign In as the Agent
+    description: Use the stolen ticket on /me?ticket= to take over the agent's account.
+effects:
+  on_complete:
+    - type: unlock_zone
+      zone: vice-point
+    - type: notify
+      message: "Tour desk hijacked — Vice Point opened up."
+      level: success
+hints:
+  - cost: 20
+    text: "Click a partner link while signed in. Look at the URL you land on — what did the site add?"
+  - cost: 35
+    text: "/go sends you wherever next= says. Point it at your attacker box (see /attacker-console) and report the link to the tour desk."
+  - cost: 50
+    text: "The leaked ticket works as a login: /me?ticket=<ticket>."
+brief: content/brief.md

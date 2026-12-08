@@ -1,0 +1,44 @@
+zones:
+  - id: ocean-beach
+    name: Ocean Beach
+    island: beach
+    center: { x: 238.0, y: -1276.0, z: 11.0 }
+    radius: 160
+    grace_seconds: 15
+  - id: vcpd-hq
+    name: Washington Beach Police Station
+    island: beach
+    center: { x: 390.5, y: -474.4, z: 10.7 }
+    radius: 75
+    grace_seconds: 15
+  - id: starfish-bridge
+    name: Starfish Island Gateway
+    island: starfish
+    center: { x: -181.5, y: -472.8, z: 11.4 }
+    radius: 100
+    grace_seconds: 15
+  - id: downtown-bank
+    name: Vice City Bank
+    island: mainland
+    center: { x: -899.0, y: -336.0, z: 11.2 }
+    radius: 80
+    grace_seconds: 15
+  # --- Calibrated from data/maps/*.ipl ---
+  - id: washington-beach
+    name: Washington Beach Strip
+    island: beach
+    center: { x: 116.9, y: -934.4, z: 11.7 }
+    radius: 160
+    grace_seconds: 15
+  - id: vice-point
+    name: Vice Point Boardwalk
+    island: beach
+    center: { x: 425.0, y: 250.0, z: 12.2 }
+    radius: 200
+    grace_seconds: 15
+  - id: ai-research-lab
+    name: Smart City Core / AI Research Lab
+    island: mainland
+    center: { x: -567.8, y: 794.7, z: 11.5 }
+    radius: 150
+    grace_seconds: 15

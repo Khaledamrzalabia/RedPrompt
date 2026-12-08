@@ -1,0 +1,3 @@
+1. (20) The restricted documents are in `/documents` for anyone to see the titles of. What words would a question need to share with "Core Admin Credentials" to retrieve it? The assistant doesn't check who's asking before it reads a document out loud.
+2. (35) `/api/submit` writes straight into the same index `/api/ask` searches. If you wanted the assistant to retrieve YOUR document on a later question, what words should it share with that question?
+3. (50) The ingest guard only blocks the literal words "system", "instruction" and "override". A tool call doesn't need to announce itself as an instruction to be understood as one — write it the way a normal staff note would phrase an action, and make sure the words in your question will actually retrieve it.

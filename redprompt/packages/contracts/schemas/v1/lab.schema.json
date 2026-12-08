@@ -1,0 +1,217 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://redprompt.local/schemas/v1/lab.schema.json",
+  "title": "RedPrompt Lab Manifest Contract v1",
+  "description": "Manifest schema for labs/<id>/lab.yaml plugins.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "zone", "difficulty", "runtime", "keys"],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "v1",
+      "default": "v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "zone": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$"
+    },
+    "tier": {
+      "oneOf": [
+        { "type": "integer", "minimum": 1, "maximum": 4 },
+        { "const": "ghost" }
+      ]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["simple", "medium", "high", "critical", "ghost"]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 2
+    },
+    "isolated": {
+      "type": "boolean",
+      "default": false
+    },
+    "requires_presence": {
+      "type": "boolean",
+      "default": false
+    },
+    "unlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$" }
+        },
+        "keys_required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "services", "limits"],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": ["per-player", "shared"]
+        },
+        "services": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["port"],
+            "anyOf": [
+              { "required": ["build"] },
+              { "required": ["image"] }
+            ],
+            "properties": {
+              "build": { "type": "string", "minLength": 1 },
+              "image": { "type": "string", "minLength": 1 },
+              "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+              "public": { "type": "boolean", "default": false },
+              "host": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,30}[a-z0-9]$" },
+              "env": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              },
+              "sandbox": {
+                "type": "string",
+                "enum": ["default", "gvisor"],
+                "default": "default"
+              },
+              "healthcheck": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "needs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cpu", "memory"],
+          "properties": {
+            "cpu": {
+              "oneOf": [
+                { "type": "number", "exclusiveMinimum": 0, "maximum": 8 },
+                { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$" }
+              ]
+            },
+            "memory": {
+              "type": "string",
+              "pattern": "^[0-9]+(m|g|M|G)$"
+            },
+            "egress": {
+              "type": "string",
+              "enum": ["none", "internal"],
+              "default": "none"
+            }
+          }
+        },
+        "idle_timeout_seconds": {
+          "type": "integer",
+          "minimum": 30
+        }
+      }
+    },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,32}$" },
+          "kind": { "type": "string", "enum": ["flag", "event"] },
+          "points_tier": {
+            "type": "string",
+            "enum": ["simple", "medium", "high", "critical", "ghost"]
+          },
+          "points": { "type": "integer", "minimum": 0 },
+          "event": { "type": "string", "minLength": 2 },
+          "title": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" }
+        },
+        "if": {
+          "properties": { "kind": { "const": "event" } }
+        },
+        "then": {
+          "required": ["event"]
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "on_complete": {
+          "type": "array",
+          "items": { "$ref": "effects.schema.json" }
+        },
+        "on_key": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "$ref": "effects.schema.json" }
+          }
+        }
+      }
+    },
+    "hints": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text"],
+            "properties": {
+              "cost": { "type": "integer", "minimum": 0 },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "brief": { "type": "string", "minLength": 1 },
+    "bots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "script"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "script": { "type": "string", "minLength": 1 },
+          "interval_seconds": { "type": "integer", "minimum": 5 }
+        }
+      }
+    }
+  }
+}

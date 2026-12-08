@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://redprompt.local/schemas/v1/effects.schema.json",
+  "title": "RedPrompt Effect Contract v1",
+  "description": "Effects emitted by Core and executed by Game Bridge in game RAM / Overlay.",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "amount"],
+      "properties": {
+        "type": { "const": "set_money" },
+        "amount": { "type": "number", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "amount"],
+      "properties": {
+        "type": { "const": "add_money" },
+        "amount": { "type": "number" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "level"],
+      "properties": {
+        "type": { "const": "set_wanted" },
+        "level": { "type": "integer", "minimum": 0, "maximum": 6 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "clear_wanted" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "weapon"],
+      "properties": {
+        "type": { "const": "give_weapon" },
+        "weapon": { "type": "string", "minLength": 1 },
+        "ammo": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "model"],
+      "properties": {
+        "type": { "const": "spawn_vehicle" },
+        "model": { "type": "string", "minLength": 1 },
+        "near_player": { "type": "boolean" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "const": "set_health" },
+        "value": { "type": "number", "minimum": 0, "maximum": 200 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "x", "y", "z"],
+      "properties": {
+        "type": { "const": "teleport" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "message"],
+      "properties": {
+        "type": { "const": "notify" },
+        "message": { "type": "string", "minLength": 1 },
+        "level": { "type": "string", "enum": ["info", "success", "warning", "error"] },
+        "duration_ms": { "type": "integer", "minimum": 500 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "zone"],
+      "properties": {
+        "type": { "const": "unlock_zone" },
+        "zone": { "type": "string", "minLength": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "template"],
+      "properties": {
+        "type": { "const": "load_world_template" },
+        "template": { "type": "string", "minLength": 1 }
+      }
+    }
+  ]
+}

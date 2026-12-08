@@ -1,0 +1,49 @@
+contract_version: v1
+id: vcpr-radio
+title: VCPR Radio Listener API
+zone: vice-point
+tier: 2
+difficulty: medium
+category: graphql-batching
+unlock:
+  after:
+    - kaufman-cabs
+runtime:
+  scope: per-player
+  services:
+    app:
+      build: ./app
+      port: 4102
+      public: true
+      host: vcpr
+  limits:
+    cpu: 0.5
+    memory: 256m
+    egress: none
+keys:
+  - id: k1
+    kind: flag
+    points_tier: medium
+    title: Brute the Caller PIN
+    description: Bypass the per-request rate limit with GraphQL batching or aliasing to brute-force the 4-digit PIN and read the sealed call.
+  - id: k2
+    kind: event
+    event: impact.proven
+    points_tier: medium
+    title: Disclose the Sealed Call
+    description: Retrieve Whistler's sealed VCPR call recording.
+effects:
+  on_complete:
+    - type: add_money
+      amount: 2000
+    - type: notify
+      message: "Sealed VCPR call recovered — +$2,000 from a tabloid tip-off."
+      level: success
+hints:
+  - cost: 25
+    text: "POST /graphql with { checkPin(pin:\"0000\"){ ok transcript } }. Try a few wrong PINs: after 5 requests in a minute you get HTTP 429. Brute-forcing 10000 PINs one request at a time is impossible."
+  - cost: 50
+    text: "The limit counts HTTP requests, not resolver calls. One request can carry many operations. Send a JSON ARRAY of { query } objects (batching), or one query with many aliased checkPin fields (aliasing)."
+  - cost: 75
+    text: "Build one POST body: an array of 10000 operations, each { query: '{ checkPin(pin:\"NNNN\"){ ok transcript station_key } }' } for NNNN = 0000..9999. The whole sweep is one request; one result has ok:true with the transcript and the flag."
+brief: content/brief.md

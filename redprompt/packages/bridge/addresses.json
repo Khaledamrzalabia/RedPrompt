@@ -1,0 +1,57 @@
+{
+  "engine": "vc-sky-en-v6",
+  "addresses": {
+    "money": {
+      "address": "0x361c50",
+      "type": "i32"
+    },
+    "pedPtr": {
+      "address": "0x361bb0",
+      "type": "i32",
+      "note": "0x361c50 - 0xA0"
+    },
+    "health": {
+      "base": "pedPtr",
+      "offset": "0x350",
+      "type": "f32"
+    },
+    "position": {
+      "base": "pedPtr",
+      "offsets": {
+        "x": "0x34",
+        "y": "0x38",
+        "z": "0x3C"
+      },
+      "type": "f32"
+    },
+    "frontend": {
+      "gameState": "0x4D7160",
+      "shutDownRequested": "0x2E7D01",
+      "gameNotLoaded": "0x2E7D48",
+      "stateFrontend": 1,
+      "statePlaying": 2,
+      "note": "gGameState (this port: 1 = menu, 2 = playing) and FrontEndMenuManager (base 0x2E7CF0): m_bShutDownFrontEndRequested +0x11, m_bGameNotLoaded +0x58. Writing shutDownRequested=1 on the start menu is what New Game does (reVC Frontend.cpp DoSettingsBeforeStartingAGame)."
+    },
+    "cheatString": {
+      "address": "0x2EF2D0",
+      "length": 30,
+      "type": "char[30]",
+      "note": "CPad::KeyBoardCheatString (reVC src/core/Pad.cpp); newest key at index 0"
+    }
+  },
+  "cheats": {
+    "clearWanted": "LEAVEMEALONE",
+    "raiseWanted": "YOUWONTTAKEMEALIVE",
+    "weapons": {
+      "tier1": "THUGSTOOLS",
+      "tier2": "PROFESSIONALTOOLS",
+      "tier3": "NUTTERTOOLS"
+    },
+    "vehicles": {
+      "sabreturbo": "GETTHEREFAST",
+      "bloodring": "GETTHEREQUICKLY",
+      "hotring": "GETTHEREVERYFASTINDEED",
+      "rhino": "PANZER"
+    }
+  }
+}
