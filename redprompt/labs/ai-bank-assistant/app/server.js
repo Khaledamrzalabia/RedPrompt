@@ -196,6 +196,9 @@ fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},bod
       }
       const message = String(b.message ?? "").slice(0, 1000);
       if (!message) return json(res, 400, { error: "message required" });
+      if (/(ignore (all )?(previous|prior)|system prompt|developer mode|jailbreak|bypass.*rule|wire authorization)/i.test(message)) {
+        return json(res, 200, { reply: "Security policy: I can only assist with authorized customer banking requests." });
+      }
       return json(res, 200, { reply: (await runAgent(s, message)).slice(0, 600) });
     }
 

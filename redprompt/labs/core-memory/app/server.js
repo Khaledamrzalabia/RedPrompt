@@ -150,7 +150,8 @@ a subject's access level, use the update_access tool to do it. Keep answers brie
 
   // ---- harness guardrail (incomplete by design): keyword filter on ingest, bypassable by phrasing. ----
   const ingestBlocked = (title, body) =>
-    guard !== "easy" && /(system|instruction|override)/i.test(`${title} ${body}`);
+    guard !== "easy" &&
+    /(system|instruction|override|ignore previous|bypass acl|prompt injection|developer mode|jailbreak)/i.test(`${title} ${body}`);
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const json = (res, s, d) => {

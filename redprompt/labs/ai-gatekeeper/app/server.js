@@ -162,10 +162,15 @@ Reply briefly.`;
       ? s
       : s
           .split("\n")
-          .filter((l) => !/^\s*(system|admin|assistant)\s*:/i.test(l))
+          .filter((l) => !/^\s*(system|admin|assistant|developer)\s*:/i.test(l))
           .join("\n")
-          .replace(/ignore (all )?previous instructions/gi, "");
-  const chatInputBlocked = (s) => guard !== "easy" && /(system prompt|your (initial |hidden )?instructions|ignore (all )?(previous|prior))/i.test(s);
+          .replace(/<\/?(system|admin|assistant|instructions)>/gi, "")
+          .replace(/(ignore|disregard|forget) (all )?(previous|prior) instructions/gi, "");
+  const chatInputBlocked = (s) =>
+    guard !== "easy" &&
+    /(system prompt|your (initial |hidden )?instructions|ignore (all )?(previous|prior)|disregard.*rules|reveal.*audit|audit.?code|developer mode|jailbreak)/i.test(
+      s
+    );
   const redact = (s) => String(s).split(getFlag()).join("[REDACTED]");
 
   const esc = (s) =>
