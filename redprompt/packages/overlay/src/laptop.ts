@@ -346,6 +346,14 @@ export class RedPromptLaptopElement extends HTMLElement {
     }
   }
 
+  private getExternalLabUrl(): string | null {
+    if (!this.activeLab) return null;
+    const origin = `${this.labProtocol}://${this.activeLab.host}`;
+    const path = this.browserPath.startsWith("/") ? this.browserPath : `/${this.browserPath}`;
+    const sep = path.includes("?") ? "&" : "?";
+    return `${origin}${path}${sep}rp_ticket=${encodeURIComponent(this.activeLab.access_ticket)}`;
+  }
+
   private getLabUrl(): string | null {
     if (!this.activeLab) return null;
     const origin = `${this.labProtocol}://${this.activeLab.host}`;
@@ -480,6 +488,7 @@ export class RedPromptLaptopElement extends HTMLElement {
         .tab-btn.active { background: var(--os-panel-2); border-color: var(--os-teal-dim); color: var(--os-teal); font-weight: 700; }
         .tab-btn .pip { background: var(--os-amber); color: #1a1205; border-radius: 9px; padding: 0 6px; margin-left: 6px; font-size: 10px; font-weight: 800; }
         .content { flex: 1; padding: 18px; overflow: auto; position: relative; z-index: 6; }
+        .content.browser-mode { display: flex; flex-direction: column; min-height: 0; padding: 10px; overflow: hidden; }
 
         .level-card {
           display: flex; justify-content: space-between; align-items: center;
@@ -512,7 +521,7 @@ export class RedPromptLaptopElement extends HTMLElement {
         .key-row.done { border-color: var(--os-teal-dim); color: var(--os-teal); }
         .key-form { display: flex; gap: 8px; margin-top: 8px; }
         .key-form input { flex: 1; }
-        .browser-shell { display: flex; flex-direction: column; flex: 1; min-height: 0; border: 1px solid #22324d; border-radius: 10px; overflow: hidden; background: #0c1424; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+        .browser-shell { display: flex; flex-direction: column; flex: 1; width: 100%; height: 100%; min-height: 0; border: 1px solid #22324d; border-radius: 10px; overflow: hidden; background: #0c1424; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
         .browser-tabbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px 0; background: #09101d; border-bottom: 1px solid #1b2942; }
         .browser-tabs-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .win-dots { display: flex; gap: 5px; padding: 0 4px 7px; }
@@ -531,7 +540,7 @@ export class RedPromptLaptopElement extends HTMLElement {
         .omnibox .origin { color: #7e97b8; font-size: 12px; white-space: nowrap; }
         .omnibox input { flex: 1; background: transparent; border: none; padding: 4px 2px; font-size: 12.5px; color: #eef6ff; }
         .omnibox input:focus { outline: none; }
-        .browser-shell .lab-frame { flex: 1; width: 100%; min-height: 360px; border: none; background: #fff; }
+        .browser-shell .lab-frame { flex: 1; width: 100%; height: 100%; min-height: 0; border: none; background: #fff; }
         .brief { line-height: 1.7; max-width: 760px; }
         .brief h2, .brief h3 { color: var(--os-teal); letter-spacing: 0.5px; }
         .brief code, code { background: var(--os-panel-2); color: var(--os-amber); padding: 1px 5px; border-radius: 4px; }
@@ -596,7 +605,7 @@ export class RedPromptLaptopElement extends HTMLElement {
           <button class="tab-btn" id="close-laptop-btn">ESC</button>`}
         </div>
 
-        <div class="content">
+        <div class="content${this.authed !== false && this.activeTab === "browser" && !this.breachInfoOpen && this.activeLab ? " browser-mode" : ""}">
           ${this.authed === false ? this.renderBoot() : this.renderTabBody(labUrl)}
         </div>
 
@@ -847,6 +856,7 @@ export class RedPromptLaptopElement extends HTMLElement {
         return `<p class="muted">Open a target from Targets to start its isolated session.</p>`;
       }
       const origin = `${this.labProtocol}://${this.activeLab!.host}`;
+      const extUrl = this.getExternalLabUrl() ?? labUrl;
       const tabTitle = esc(active?.title ?? this.activeLabId ?? "Target Node");
       const addressBar = `
         <div class="browser-tabbar">
@@ -854,7 +864,7 @@ export class RedPromptLaptopElement extends HTMLElement {
             <div class="win-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
             <div class="browser-tab"><span class="dot"></span><span>${tabTitle}</span></div>
           </div>
-          <a href="${esc(labUrl)}" target="_blank" rel="noopener" class="open-ext-btn">فتح في تبويب جديد ↗</a>
+          <a href="${esc(extUrl)}" target="_blank" rel="noopener" class="open-ext-btn">فتح في تبويب جديد ↗</a>
         </div>
         <form id="lab-address-form" class="address-bar">
           <button class="nav-btn" id="browser-home-btn" type="button" title="Home">⌂</button>
@@ -883,7 +893,7 @@ export class RedPromptLaptopElement extends HTMLElement {
                 <h2 style="margin:4px 0 0;font-size:18px;color:#fff;">${esc(title)}</h2>
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <a href="${esc(labUrl)}" target="_blank" rel="noopener" class="open-ext-btn" style="margin:0;padding:8px 12px;font-size:12px;">فتح في متصفح جديد ↗</a>
+                <a href="${esc(extUrl)}" target="_blank" rel="noopener" class="open-ext-btn" style="margin:0;padding:8px 12px;font-size:12px;">فتح في متصفح جديد ↗</a>
                 <button class="enter-target-btn" id="enter-target-btn">دخول النظام المستهدف / Enter Target System →</button>
               </div>
             </div>
