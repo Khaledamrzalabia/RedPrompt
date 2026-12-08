@@ -27,6 +27,20 @@ services:
     volumes:
       - pg_dev:/var/lib/postgresql/data
 
+  llm-gateway:
+    build: ../llm-gateway
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_PER_MINUTE: ${LLM_PER_MINUTE:-60}
+    read_only: true
+    cap_drop: [ALL]
+    networks:
+      - llm-net
+      - egress
+
 networks:
   edge:
     name: edge
@@ -34,5 +48,10 @@ networks:
   # In the full compose stack this network is internal and Core sits on it.
   events:
     name: events
+  llm-net:
+    name: llm-net
+    internal: true
+  egress:
+    name: egress
 volumes:
   pg_dev:

@@ -236,8 +236,19 @@ if (-not $alreadyRunning) {
   Get-NetTCPConnection -State Listen -LocalPort 5070,5050,5173 -ErrorAction SilentlyContinue |
     ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 
-  Write-Host "`n[..] Starting Docker infrastructure (Postgres + Traefik)..." -ForegroundColor Cyan
-  docker compose -f $ComposeFile up -d
+  $infraEnv = Join-Path $RedPromptRoot "infra\.env"
+  $llmBackend = "ollama"
+  $composeArgs = @("-f", $ComposeFile)
+  if (Test-Path $infraEnv) {
+    $composeArgs += @("--env-file", $infraEnv)
+    $envLines = Get-Content $infraEnv
+    foreach ($line in $envLines) {
+      if ($line -match '^\s*RP_LLM_BACKEND\s*=\s*([^\s#]+)') { $llmBackend = $Matches[1].Trim() }
+    }
+  }
+
+  Write-Host "`n[..] Starting Docker infrastructure (Postgres + Traefik + LLM Gateway)..." -ForegroundColor Cyan
+  docker compose @composeArgs up -d --build llm-gateway traefik postgres
   if ($LASTEXITCODE -ne 0) { throw "docker compose up failed." }
 
   $null = docker network inspect ollama-net 2>$null
@@ -248,7 +259,7 @@ if (-not $alreadyRunning) {
   # 8. Launch Runtime (:5070), Core (:5050), and Game Vite (:5173)
   Write-Host "[..] Launching Runtime (:5070), Core (:5050), and Game (:5173)..." -ForegroundColor Cyan
 
-  $runtimeCmd = "Set-Location '$RedPromptRoot\apps\runtime'; `$env:RP_EDGE_URL='http://127.0.0.1'; node dist/server.js"
+  $runtimeCmd = "Set-Location '$RedPromptRoot\apps\runtime'; `$env:RP_EDGE_URL='http://127.0.0.1'; `$env:RP_LLM_BACKEND='$llmBackend'; node dist/server.js"
   Start-Process powershell -ArgumentList "-NoExit", "-Command", $runtimeCmd -WindowStyle Minimized
 
   $coreCmd = "Set-Location '$RedPromptRoot\apps\core'; `$env:DATABASE_URL='postgres://redprompt:redprompt_dev@127.0.0.1:5433/redprompt'; `$env:LAB_HOST_SUFFIX='localhost'; `$env:RUNTIME_URL='http://127.0.0.1:5070'; `$env:CORE_EVENTS_URL='http://host.docker.internal:5050/internal/lab-events'; node dist/server.js"
