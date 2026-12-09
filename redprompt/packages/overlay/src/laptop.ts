@@ -85,6 +85,7 @@ export class RedPromptLaptopElement extends HTMLElement {
   private breachInfoOpen = false;
   /** null = not yet checked, true = session live, false = show the boot/sign-in gate. */
   private authed: boolean | null = null;
+  private authCheckPromise: Promise<void> | null = null;
   private authMode: "login" | "register" = "login";
   private authBusy = false;
   private authError: string | null = null;
@@ -225,17 +226,26 @@ export class RedPromptLaptopElement extends HTMLElement {
   }
 
   /** Check for a live Core session. Drives the boot/sign-in gate without blocking the tab UI. */
-  private async checkAuth(): Promise<void> {
-    if (!this.api) return;
-    try {
-      await this.api.me();
-      this.authed = true;
-      void this.refreshLevels();
-      void this.refreshInbox();
-    } catch {
-      this.authed = false;
-    }
-    this.render();
+  private checkAuth(): Promise<void> {
+    if (!this.api) return Promise.resolve();
+    this.authCheckPromise = (async () => {
+      try {
+        await this.api!.me();
+        this.authed = true;
+        void this.refreshLevels();
+        void this.refreshInbox();
+      } catch {
+        this.authed = false;
+      }
+      this.render();
+    })();
+    return this.authCheckPromise;
+  }
+
+  /** Wait for initial auth check to settle, then return true if signed out. */
+  async waitSignedOut(): Promise<boolean> {
+    if (this.authCheckPromise) await this.authCheckPromise;
+    return this.authed === false;
   }
 
   private async submitAuth(username: string, email: string, password: string): Promise<void> {

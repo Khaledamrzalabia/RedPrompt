@@ -9974,6 +9974,7 @@ ${indent}${end}`;
       __publicField(this, "breachInfoOpen", false);
       /** null = not yet checked, true = session live, false = show the boot/sign-in gate. */
       __publicField(this, "authed", null);
+      __publicField(this, "authCheckPromise", null);
       __publicField(this, "authMode", "login");
       __publicField(this, "authBusy", false);
       __publicField(this, "authError", null);
@@ -10101,18 +10102,27 @@ ${indent}${end}`;
       this.render();
     }
     /** Check for a live Core session. Drives the boot/sign-in gate without blocking the tab UI. */
-    async checkAuth() {
+    checkAuth() {
       if (!this.api)
-        return;
-      try {
-        await this.api.me();
-        this.authed = true;
-        void this.refreshLevels();
-        void this.refreshInbox();
-      } catch {
-        this.authed = false;
-      }
-      this.render();
+        return Promise.resolve();
+      this.authCheckPromise = (async () => {
+        try {
+          await this.api.me();
+          this.authed = true;
+          void this.refreshLevels();
+          void this.refreshInbox();
+        } catch {
+          this.authed = false;
+        }
+        this.render();
+      })();
+      return this.authCheckPromise;
+    }
+    /** Wait for initial auth check to settle, then return true if signed out. */
+    async waitSignedOut() {
+      if (this.authCheckPromise)
+        await this.authCheckPromise;
+      return this.authed === false;
     }
     async submitAuth(username, email, password) {
       if (!this.api || this.authBusy)
@@ -12515,7 +12525,9 @@ ${indent}${end}`;
     });
     void introFinished.then(() => {
       const show = () => {
-        if (laptop.isSignedOut()) laptop.open();
+        void laptop.waitSignedOut().then((signedOut) => {
+          if (signedOut) laptop.open();
+        });
       };
       if (engine.isPlaying()) return show();
       const wait = setInterval(() => {

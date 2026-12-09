@@ -1272,7 +1272,11 @@ function start() {
   });
   // A signed-out player meets the boot screen once the intro is over, never on top of it.
   void introFinished.then(() => {
-    const show = () => { if (laptop.isSignedOut()) laptop.open(); };
+    const show = () => {
+      void laptop.waitSignedOut().then((signedOut) => {
+        if (signedOut) laptop.open();
+      });
+    };
     if (engine.isPlaying()) return show();
     const wait = setInterval(() => {
       if (!engine.isPlaying()) return;

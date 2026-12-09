@@ -174,7 +174,7 @@ describe("P5 Gate — Overlay Laptop Web Component + Core API", () => {
 
     // The opening messages are present, including Whistler's — rendered as an incoming signal.
     expect(shadow.textContent).toContain("Whistler");
-    expect(shadow.textContent).toContain("ابدأ من هنا");
+    expect(shadow.textContent).toContain("الخيط الأول");
     expect(shadow.textContent).toContain("INCOMING SIGNAL");
     expect(shadow.querySelector(".chapter-head")?.textContent).toContain("PROLOGUE");
 
