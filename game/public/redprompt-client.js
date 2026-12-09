@@ -10044,6 +10044,14 @@ ${indent}${end}`;
     /** Opened by walking up to the lab's real location in the city (D58), not by pressing P.
      *  Renders fullscreen: shows bilingual Mission Briefing first, then the live target web app. */
     async breachLab(labId) {
+      if (this.authed === false) {
+        this.breach = false;
+        this.breachInfoOpen = false;
+        this.openState = true;
+        this.statusMessage = "Sign in or register first to breach targets";
+        this.render();
+        return;
+      }
       this.breach = true;
       this.breachInfoOpen = true;
       this.openState = true;
@@ -10057,7 +10065,16 @@ ${indent}${end}`;
       this.breachInfoOpen = false;
       this.openState = true;
       this.activeTab = "keys";
-      await this.refreshLevels();
+      try {
+        await this.refreshLevels();
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (/401|unauthor/i.test(msg))
+          this.authed = false;
+        this.statusMessage = this.authed === false ? "Sign in or register first to submit flags" : msg;
+        this.render();
+        return;
+      }
       if (labId) {
         this.activeLabId = labId;
       } else if (!this.activeLabId) {
@@ -10166,7 +10183,14 @@ ${indent}${end}`;
       try {
         started = await this.api.startLab(labId);
       } catch (err) {
-        this.statusMessage = err instanceof Error ? err.message : "Lab failed to start";
+        const msg = err instanceof Error ? err.message : "Lab failed to start";
+        if (/401|unauthor/i.test(msg)) {
+          this.authed = false;
+          this.breach = false;
+          this.statusMessage = "Session missing or expired \u2014 please sign in";
+        } else {
+          this.statusMessage = msg;
+        }
         this.render();
         return null;
       }
@@ -12129,16 +12153,22 @@ ${indent}${end}`;
         breaching = true;
         const { id, loc, isDropOff } = nearest;
         void (async () => {
-          await Promise.all([engine.freezeMomentarily(700), veil.show(loc.num, loc.title)]);
-          banner.hide();
-          if (isDropOff) {
-            await laptop.openDropOff();
-          } else {
-            await laptop.breachLab(id);
+          try {
+            await Promise.all([engine.freezeMomentarily(700), veil.show(loc.num, loc.title)]);
+            banner.hide();
+            if (isDropOff) {
+              await laptop.openDropOff();
+            } else {
+              await laptop.breachLab(id);
+            }
+          } catch (err) {
+            console.error("RedPrompt breach/dropoff failed:", err);
+            laptop.notify(err instanceof Error ? err.message : "Failed to open terminal");
+          } finally {
+            await veil.hide();
+            breaching = false;
+            void refreshStatuses();
           }
-          await veil.hide();
-          breaching = false;
-          void refreshStatuses();
         })();
       }
     }, 400);

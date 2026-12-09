@@ -863,16 +863,22 @@ function setupLabProximity(
       breaching = true;
       const { id, loc, isDropOff } = nearest;
       void (async () => {
-        await Promise.all([engine.freezeMomentarily(700), veil.show(loc.num, loc.title)]);
-        banner.hide();
-        if (isDropOff) {
-          await laptop.openDropOff();
-        } else {
-          await laptop.breachLab(id);
+        try {
+          await Promise.all([engine.freezeMomentarily(700), veil.show(loc.num, loc.title)]);
+          banner.hide();
+          if (isDropOff) {
+            await laptop.openDropOff();
+          } else {
+            await laptop.breachLab(id);
+          }
+        } catch (err) {
+          console.error("RedPrompt breach/dropoff failed:", err);
+          laptop.notify(err instanceof Error ? err.message : "Failed to open terminal");
+        } finally {
+          await veil.hide();
+          breaching = false;
+          void refreshStatuses();
         }
-        await veil.hide();
-        breaching = false;
-        void refreshStatuses();
       })();
     }
   }, 400);

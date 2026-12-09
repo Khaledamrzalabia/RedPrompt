@@ -162,6 +162,14 @@ export class RedPromptLaptopElement extends HTMLElement {
   /** Opened by walking up to the lab's real location in the city (D58), not by pressing P.
    *  Renders fullscreen: shows bilingual Mission Briefing first, then the live target web app. */
   async breachLab(labId: string): Promise<void> {
+    if (this.authed === false) {
+      this.breach = false;
+      this.breachInfoOpen = false;
+      this.openState = true;
+      this.statusMessage = "Sign in or register first to breach targets";
+      this.render();
+      return;
+    }
     this.breach = true;
     this.breachInfoOpen = true;
     this.openState = true;
@@ -176,7 +184,15 @@ export class RedPromptLaptopElement extends HTMLElement {
     this.breachInfoOpen = false;
     this.openState = true;
     this.activeTab = "keys";
-    await this.refreshLevels();
+    try {
+      await this.refreshLevels();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (/401|unauthor/i.test(msg)) this.authed = false;
+      this.statusMessage = this.authed === false ? "Sign in or register first to submit flags" : msg;
+      this.render();
+      return;
+    }
     if (labId) {
       this.activeLabId = labId;
     } else if (!this.activeLabId) {
@@ -290,7 +306,14 @@ export class RedPromptLaptopElement extends HTMLElement {
     try {
       started = await this.api.startLab(labId);
     } catch (err) {
-      this.statusMessage = err instanceof Error ? err.message : "Lab failed to start";
+      const msg = err instanceof Error ? err.message : "Lab failed to start";
+      if (/401|unauthor/i.test(msg)) {
+        this.authed = false;
+        this.breach = false;
+        this.statusMessage = "Session missing or expired — please sign in";
+      } else {
+        this.statusMessage = msg;
+      }
       this.render();
       return null;
     }
