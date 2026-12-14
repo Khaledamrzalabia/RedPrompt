@@ -24,7 +24,7 @@ The labs sit inside an open 3D city that acts as the presentation layer. A learn
 
 **In scope (delivered):**
 
-- 25 playable labs across three difficulty tiers (see section 6).
+- 24 playable labs across three difficulty tiers (see section 6), with slot 25 left open to show how a new Docker lab plugs in.
 - Core service: accounts, progression, keys and scoring, hints, story inbox, effects, audit log, WebSocket state sync.
 - Lab runtime: per-player Docker instances, isolated networks, reset and teardown, access gateway.
 - Victim bots for client-side labs (XSS, CSRF-style scenarios) and an RCE sandbox.
@@ -64,9 +64,9 @@ Guiding rules, fixed before any code was written:
 | --- | --- | --- | --- |
 | 1 | Simple (one medium) | 11 | Information disclosure, IDOR, reflected and stored XSS, security misconfiguration, broken access control, open redirect, directory listing, business logic, cookie tampering, SQL injection |
 | 2 | Medium | 6 | BFLA, JWT algorithm confusion, OAuth/SSO flaws, GraphQL batching, AI prompt injection, AI excessive agency |
-| 3 | High | 8 | SSRF, XXE, SSTI with prototype pollution, race condition with mass assignment, HTTP request smuggling, WebSocket authorisation, dependency confusion, AI RAG poisoning |
+| 3 | High | 7 | SSRF, XXE, SSTI with prototype pollution, race condition with mass assignment, HTTP request smuggling, WebSocket authorisation, dependency confusion |
 
-Tiers are the difficulty tiers declared in each lab's `lab.yaml`. The roadmap slide groups the same 25 labs by story chapter (missions M01 to M10, M11 to M20, M21 to M25). The full list with each lab's target and category is in [04-ui-ux-design.md](04-ui-ux-design.md#lab-map) and in `redprompt/labs/*/lab.yaml`.
+Tiers are the difficulty tiers declared in each lab's `lab.yaml`. The roadmap slide groups the same 24 labs by story chapter (missions M01 to M10, M11 to M20, M21 to M24). Slot 25 is left open on purpose as the extension point for the next lab. The full list with each lab's target and category is in [04-ui-ux-design.md](04-ui-ux-design.md#lab-map) and in `redprompt/labs/*/lab.yaml`.
 
 ## 7. Team and responsibilities
 
@@ -97,7 +97,7 @@ Each phase had an exit gate that had to pass before the next one started.
 | P5 Overlay | Terminal, lab browser, P hotkey, inbox | A full lab played from inside the game | Done |
 | P6 CLI and template | `lab new / validate / test` | A new lab created from the template | Done |
 | P7 First chain | SQL injection lab chained to a bridge-control lab | Complete chain with effect and district unlock | Done |
-| P8 Remaining labs | Chapters 1 to 3 | Each lab passes validate and self-test | 25 labs done |
+| P8 Remaining labs | Chapters 1 to 3 | Each lab passes validate and self-test | 24 labs done, slot 25 open |
 
 ## 9. Risks and mitigations
 

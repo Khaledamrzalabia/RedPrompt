@@ -6,7 +6,7 @@ This analysis identifies who is affected by RedPrompt, what each group needs, an
 
 | Stakeholder | Role in the project | Main needs | How RedPrompt meets them |
 | --- | --- | --- | --- |
-| **Learners (players)** | Primary users who attack the labs | Realistic targets, clear progression, safe practice, feedback on progress | 25 real vulnerable apps, chapter-based unlocks, hints, XP and in-world rewards, isolated per-player instances |
+| **Learners (players)** | Primary users who attack the labs | Realistic targets, clear progression, safe practice, feedback on progress | 24 real vulnerable apps, chapter-based unlocks, hints, XP and in-world rewards, isolated per-player instances |
 | **Instructors and mentors** | Guide learners and review their work | See who solved what, review reports, add new exercises quickly | `instructor` role, `reports` table with reviewer and feedback, audit log of every claim, lab CLI with a template |
 | **Platform administrators** | Run and maintain the range | Isolation, easy reset, observability, no secrets in code | Per-instance Docker networks, one-command reset, `audit_log`, secrets in `.env`, unified start script |
 | **DEPI evaluators** | Assess the graduation project | Evidence that the work matches the track competencies | Documentation set, source code, live demo, test suites for each lab |

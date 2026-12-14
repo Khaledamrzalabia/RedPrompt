@@ -95,7 +95,6 @@ The lab is shown in an `<iframe>` pointed at the lab instance's **own subdomain*
 | 3 | Freight Gateway | HTTP request smuggling |
 | 3 | Police Dispatch Channel | WebSocket authorisation |
 | 3 | Build Pipeline | Dependency confusion |
-| 3 | Smart City Core AI | RAG poisoning |
 
 ## 6. Accessibility and usability decisions
 

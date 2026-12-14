@@ -62,10 +62,6 @@ Mission numbers match the in-game order (`LAB_LOCATIONS` in `redprompt/client/re
 | M23 | Print Works | SSTI and prototype pollution | Read the Signing Key; Render a Core Control Report | [`labs/print-works`](../../redprompt/labs/print-works) |
 | M24 | Auto Auction | Race condition and mass assignment | Verify Yourself a Dealer; Oversell the One-of-One | [`labs/sunshine-autos-auction`](../../redprompt/labs/sunshine-autos-auction) |
 
-## Shared
+## Slot 25: open for extension
 
-| Mission | Lab | Vulnerability | Objectives (keys) | Source |
-| --- | --- | --- | --- | --- |
-| M25 | Smart City Core AI | AI: RAG poisoning, restricted-document leak | Leak the Signing Key Through a Restricted Document; Poison the Index to Grant Yourself Access | [`labs/core-memory`](../../redprompt/labs/core-memory) |
-
-_[Owner of M25 to be confirmed by the team.]_
+Slot 25 is intentionally left open. Every lab is a self-contained Docker service described by its own `lab.yaml`, so a new lab can be added to the city without changing the existing 24. The open slot demonstrates that extensibility; the next planned lab (AI: RAG / memory poisoning) is meant to fill it.
