@@ -81,7 +81,7 @@ The team agreed on the idea and the full concept together. Lab design was then s
 | Abdallah Farag | M17 – M20 | Vulnerability design for his labs |
 | Asmaa Amr | M21 – M24 | Vulnerability design for her labs |
 
-All work was reviewed and refined together; no part of the product depends on one person alone.
+All work was reviewed and refined together; no part of the product depends on one person alone. Each member's labs, vulnerabilities and objectives are listed in [06-team-and-lab-ownership.md](06-team-and-lab-ownership.md).
 
 ## 8. Work breakdown and phases
 
