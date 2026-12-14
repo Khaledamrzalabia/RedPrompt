@@ -74,7 +74,7 @@
 <section class="slide title">
   <div class="kicker">DEPI Graduation Project · Infrastructure &amp; Security</div>
   <h1>Red<em>Prompt</em></h1>
-  <p class="lead">A hands-on penetration-testing range: 25 real vulnerable systems, connected into one attack path, with the impact of every exploit made visible.</p>
+  <p class="lead">A hands-on penetration-testing range: 24 real vulnerable systems, connected into one attack path, with the impact of every exploit made visible.</p>
   <div class="meta">
     <div>Track<b>Vulnerability Analyst &amp; Penetration Tester</b></div>
     <div>Team<b>Khaled Amr · Mohamed Khaled · Moaz Mohamed<br>Mostafa Eisa · Abdallah Farag · Asmaa Amr</b></div>
@@ -111,14 +111,14 @@
 <!-- 4 Labs -->
 <section class="slide">
   <div class="top"><div class="kicker">The labs</div><div class="pg">04</div></div>
-  <h1><em>25</em> playable labs, each with an automated exploit test</h1>
+  <h1><em>24</em> playable labs, plus an open slot for the next one</h1>
   <div class="grid g3">
     <div class="card c-cyan"><h2><span class="pill t1">Tier 1</span> &nbsp;11 labs · Web fundamentals</h2><ul>
       <li>Information disclosure, directory listing</li><li>IDOR, broken access control</li><li>Reflected and stored XSS (victim bot)</li><li>Misconfiguration, open redirect</li><li>Business logic, cookie tampering</li><li>SQL injection</li></ul></div>
     <div class="card"><h2><span class="pill t2">Tier 2</span> &nbsp;6 labs · Auth, API &amp; AI</h2><ul>
       <li>BFLA</li><li>JWT algorithm confusion</li><li>OAuth / SSO flaws</li><li>GraphQL batching</li><li>AI prompt injection &amp; prompt leakage</li><li>AI excessive agency</li></ul></div>
-    <div class="card c-purple"><h2><span class="pill t3">Tier 3</span> &nbsp;8 labs · Server-side &amp; infra</h2><ul>
-      <li>SSRF, XXE</li><li>SSTI + prototype pollution</li><li>Race condition + mass assignment</li><li>HTTP request smuggling</li><li>WebSocket authorisation</li><li>Dependency confusion, RAG poisoning</li></ul></div>
+    <div class="card c-purple"><h2><span class="pill t3">Tier 3</span> &nbsp;7 labs · Server-side &amp; infra</h2><ul>
+      <li>SSRF, XXE</li><li>SSTI + prototype pollution</li><li>Race condition + mass assignment</li><li>HTTP request smuggling</li><li>WebSocket authorisation</li><li>Dependency confusion</li></ul></div>
   </div>
 </section>
 
@@ -130,7 +130,7 @@
   <div class="grid g3">
     <div class="card c-purple"><h2>Bridge Security Office AI</h2><ul><li><b>LLM01</b> indirect prompt injection</li><li><b>LLM07</b> system prompt leakage</li><li>Text from outside treated as instructions</li></ul></div>
     <div class="card c-purple"><h2>Bank AI Assistant</h2><ul><li><b>LLM06</b> excessive agency</li><li>Tool-argument BOLA: the model picks the account</li><li>Rule enforced only in the prompt</li></ul></div>
-    <div class="card c-purple"><h2>Smart City Core AI</h2><ul><li><b>LLM08 / LLM04</b> retrieval without ACL</li><li>Poisoned knowledge feeds the assistant</li><li>Tier 3 capstone</li></ul></div>
+    <div class="card c-orange"><h2>Slot 25: open</h2><ul><li>Left open on purpose</li><li>A new lab is a Docker service + <code>lab.yaml</code></li><li>Planned next: RAG / memory poisoning</li></ul></div>
   </div>
 </section>
 
@@ -151,7 +151,7 @@
     <div class="layer"><div class="lbl">Runtime</div>
       <div class="box"><b>Lab Runtime :5070</b><span>Docker API · one instance per player</span></div>
       <div class="box"><b>Traefik v3 gateway</b><span>Only entry to labs · ownership check</span></div>
-      <div class="box"><b>Isolated labs</b><span>25 apps + lab-agent sidecar · victim bots · Ollama</span></div></div>
+      <div class="box"><b>Isolated labs</b><span>24 apps + lab-agent sidecar · victim bots · Ollama</span></div></div>
   </div>
 </section>
 
@@ -204,13 +204,13 @@
   <div class="top"><div class="kicker">Outcomes</div><div class="pg">10</div></div>
   <h1>Delivered, tested, and ready to <em>extend</em></h1>
   <div class="grid g4" style="flex:none;margin-top:50px">
-    <div class="card stat"><div class="big">25</div><span>Dockerised vulnerable labs</span></div>
-    <div class="card stat c-purple"><div class="big">3</div><span>AI red-teaming labs</span></div>
+    <div class="card stat"><div class="big">24</div><span>Dockerised vulnerable labs</span></div>
+    <div class="card stat c-purple"><div class="big">2</div><span>AI red-teaming labs</span></div>
     <div class="card stat c-cyan"><div class="big">9</div><span>Phases, each gated</span></div>
     <div class="card stat c-green"><div class="big">19</div><span>Tables in the core schema</span></div>
   </div>
   <div class="grid g2" style="margin-top:34px">
-    <div class="card"><h2>Engineering</h2><ul><li>Lab = folder + manifest; no core change</li><li>CLI: <code>lab new · validate · test</code></li><li>One-command launcher for the full stack</li></ul></div>
+    <div class="card"><h2>Engineering</h2><ul><li>Lab = folder + manifest; no core change (slot 25 left open to prove it)</li><li>CLI: <code>lab new · validate · test</code></li><li>One-command launcher for the full stack</li></ul></div>
     <div class="card c-orange"><h2>Next</h2><ul><li>Tier 4: critical systems and long chains</li><li>Instructor dashboard for report review</li><li>Hosted deployment for a full cohort</li></ul></div>
   </div>
 </section>

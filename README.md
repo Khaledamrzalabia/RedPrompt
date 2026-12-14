@@ -1,6 +1,6 @@
 # RedPrompt — Open-World Cybersecurity Training Platform (DEPI Graduation Project)
 
-RedPrompt is a hands-on penetration-testing range of 25 real, deliberately vulnerable web applications, each running in its own isolated Docker container and connected into one attack path. An open 3D city in the browser is the presentation layer: learners travel to a target, breach its web system from an in-game terminal, and submit flags or trigger signed events that produce real-time effects in the world (money, districts unlocked, wanted level, next mission).
+RedPrompt is a hands-on penetration-testing range of 24 real, deliberately vulnerable web applications, each running in its own isolated Docker container and connected into one attack path. An open 3D city in the browser is the presentation layer: learners travel to a target, breach its web system from an in-game terminal, and submit flags or trigger signed events that produce real-time effects in the world (money, districts unlocked, wanted level, next mission).
 
 **DEPI submission documents:** [docs/submission/](docs/submission/README.md) · **Presentation:** [docs/slide/RedPrompt-Presentation.pdf](docs/slide/RedPrompt-Presentation.pdf)
 
@@ -10,7 +10,7 @@ RedPrompt is a hands-on penetration-testing range of 25 real, deliberately vulne
   - `apps/core` — Auth, progression, story inbox, WebSocket state sync (`:5050`).
   - `apps/runtime` — Docker/Traefik lab orchestrator (`:5070`).
   - `packages/{contracts,bridge,overlay,victim-bot}` & `client/` — Game bridge, `RP-TERM` overlay + Arabic cold-open, bot runner, and `redprompt-client.js` bundle.
-  - `labs/` — **25 playable labs (M01–M25)** across Chapters 1–3 (Web, Auth/SSO, API, Cloud/SSRF, XXE, SSTI+Prototype Pollution, Race Condition, and AI Red Teaming).
+  - `labs/` — **24 playable labs (M01–M24)** across Chapters 1–3, with slot 25 left open to show how new labs plug in (Web, Auth/SSO, API, Cloud/SSRF, XXE, SSTI+Prototype Pollution, Race Condition, and AI Red Teaming).
   - `infra/dev/` — `compose.dev.yaml` (Traefik v3.6 + Postgres `:5433`) and `start-demo.ps1`.
 - `game/` — Browser GTA Vice City WASM client (`http://localhost:5173/gta-vice-city-wasm/`) with the RedPrompt Breach Noir launcher and `public/redprompt-client.js`.
 - `DEMO-RUNBOOK.md` — 3-minute live demo script & console helpers (`tpToLab`, `listLabs`, `loadWorld`).
