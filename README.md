@@ -1,6 +1,8 @@
 # RedPrompt — Open-World Cybersecurity Training Platform (DEPI Graduation Project)
 
-RedPrompt turns a browser WASM port of GTA Vice City into an interconnected penetration-testing range: players explore the city, approach real target buildings to breach isolated vulnerable web applications running in Docker, and submit flags/events that trigger real-time in-game effects (money, weapons, vehicles, wanted level, and world progression).
+RedPrompt is a hands-on penetration-testing range of 25 real, deliberately vulnerable web applications, each running in its own isolated Docker container and connected into one attack path. An open 3D city in the browser is the presentation layer: learners travel to a target, breach its web system from an in-game terminal, and submit flags or trigger signed events that produce real-time effects in the world (money, districts unlocked, wanted level, next mission).
+
+**DEPI submission documents:** [docs/submission/](docs/submission/README.md) · **Presentation:** [docs/slide/RedPrompt-Presentation.pdf](docs/slide/RedPrompt-Presentation.pdf)
 
 > **Constraint:** Private repository only — do **not** publish the game source.
 

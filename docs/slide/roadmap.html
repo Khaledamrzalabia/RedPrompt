@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RedPrompt — Project Roadmap (DEPI)</title>
+<style>
+  :root{
+    --ink:#0B1B3F; --ink2:#3B4A6B; --mute:#55617D;
+    --blue:#1D4ED8; --navy:#14286B; --purple:#6D28D9; --cyan:#0891B2; --orange:#EA580C; --green:#15803D;
+    --bg:#F3F5FA; --card:#FFFFFF; --line:#DDE3EF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#E6EAF3}
+  .stage{position:absolute;left:0;top:0;transform-origin:0 0}
+  .slide{width:2560px;height:1440px;overflow:hidden;
+    font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 92% -10%, rgba(109,40,217,.10), transparent 60%),
+      radial-gradient(1000px 520px at -5% 105%, rgba(8,145,178,.10), transparent 60%),
+      var(--bg);
+    padding:38px 48px;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  svg.i{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- header ---------- */
+  header{display:flex;align-items:center;gap:36px;height:118px}
+  .depi{display:flex;align-items:center;gap:18px;padding-right:36px;border-right:2px solid var(--line);height:100%}
+  .depi-mark{width:92px;height:92px;border-radius:22px;background:linear-gradient(135deg,var(--navy),var(--blue) 55%,var(--cyan));
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:30px;letter-spacing:1px;box-shadow:0 10px 24px rgba(29,78,216,.28)}
+  .depi-txt b{display:block;font-size:34px;letter-spacing:3px;color:var(--navy)}
+  .depi-txt span{display:block;font-size:19px;color:var(--ink2);margin-top:2px}
+  .track{display:flex;flex-direction:column;justify-content:center;padding-right:36px;border-right:2px solid var(--line);height:100%;max-width:640px}
+  .track small{font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+  .track b{font-size:25px;line-height:1.2;color:var(--ink);margin-top:6px}
+  .title{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .title h1{font-size:64px;line-height:1;font-weight:800;letter-spacing:-1px}
+  .title h1 em{font-style:normal;color:var(--purple)}
+  .title p{font-size:26px;color:var(--ink2);margin-top:10px}
+  .chips{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .chip{font-size:19px;font-weight:600;padding:8px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink2);white-space:nowrap}
+  .chip.hot{background:linear-gradient(90deg,var(--orange),#F59E0B);color:#fff;border:none}
+
+  /* ---------- generic card ---------- */
+  .card{background:rgba(255,255,255,.88);border:1.5px solid rgba(221,227,239,.9);border-radius:24px;
+    box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 14px 34px rgba(20,40,107,.08);padding:22px 26px;position:relative}
+  .hd{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .ic{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none;padding:12px}
+  .hd h2{font-size:27px;font-weight:750;letter-spacing:-.2px}
+  .hd .n{margin-left:auto;font-size:18px;font-weight:700;color:var(--mute)}
+  .c-blue .ic{background:rgba(29,78,216,.10);color:var(--blue)}
+  .c-purple .ic{background:rgba(109,40,217,.10);color:var(--purple)}
+  .c-cyan .ic{background:rgba(8,145,178,.12);color:var(--cyan)}
+  .c-orange .ic{background:rgba(234,88,12,.12);color:var(--orange)}
+  .c-green .ic{background:rgba(21,128,61,.12);color:var(--green)}
+  .c-blue{border-top:5px solid var(--blue)} .c-purple{border-top:5px solid var(--purple)}
+  .c-cyan{border-top:5px solid var(--cyan)} .c-orange{border-top:5px solid var(--orange)} .c-green{border-top:5px solid var(--green)}
+  ul.k{list-style:none;display:flex;flex-direction:column;gap:9px}
+  ul.k li{font-size:21.5px;line-height:1.28;color:var(--ink2);padding-left:22px;position:relative}
+  ul.k li::before{content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.35}
+  ul.k li b{color:var(--ink);font-weight:650}
+
+  /* ---------- row 1 roadmap ---------- */
+  .r1{display:grid;grid-template-columns:1fr 56px 1fr 56px 1.12fr 56px 1.12fr 56px 1.2fr;align-items:stretch}
+  .arrow{display:flex;align-items:center;justify-content:center;color:#A3B0CC}
+  .arrow svg{width:46px;height:46px}
+  .flow{display:flex;flex-direction:column;gap:9px}
+  .step{display:flex;align-items:center;gap:12px;font-size:21px;color:var(--ink2)}
+  .step i{font-style:normal;width:32px;height:32px;border-radius:50%;flex:none;background:var(--purple);color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step b{color:var(--ink);font-weight:650}
+
+  /* ---------- row 2 ---------- */
+  .r2{display:grid;grid-template-columns:1300px 1fr 1fr;gap:22px}
+  .arch{display:flex;align-items:stretch;gap:0;min-height:236px}
+  .node{flex:1;border-radius:18px;padding:14px 14px;display:flex;flex-direction:column;gap:6px;border:1.5px solid}
+  .node h3{font-size:21px;font-weight:750;display:flex;align-items:center;gap:8px}
+  .node h3 .si{width:26px;height:26px;flex:none}
+  .node p{font-size:17.5px;line-height:1.3;color:var(--ink2)}
+  .node .tag{margin-top:auto;font-size:15px;font-weight:700;letter-spacing:.5px;color:var(--mute)}
+  .n-blue{background:linear-gradient(180deg,#EEF3FF,#fff);border-color:#C9D7FB}
+  .n-purple{background:linear-gradient(180deg,#F3EEFF,#fff);border-color:#DCCCFB}
+  .n-cyan{background:linear-gradient(180deg,#E8F8FB,#fff);border-color:#BDE6EF}
+  .n-orange{background:linear-gradient(180deg,#FFF2EA,#fff);border-color:#FAD3BC}
+  .n-green{background:linear-gradient(180deg,#EAF7EF,#fff);border-color:#C3E6CF}
+  .sub{display:flex;flex-direction:column;gap:6px}
+  .sub span{font-size:16.5px;background:#fff;border:1px solid #D6E0F7;border-radius:10px;padding:5px 9px;color:var(--ink2);line-height:1.2}
+  .sub span b{color:var(--ink);display:block;font-size:17px}
+  .link{width:62px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#7D8DB3}
+  .link svg{width:44px;height:28px}
+  .link small{font-size:13px;font-weight:700;color:var(--mute);text-align:center;line-height:1.15;letter-spacing:.3px}
+  .return{margin-top:14px;height:74px;border-radius:16px;border:1.5px dashed #C7B6F2;background:rgba(109,40,217,.05);
+    display:flex;align-items:center;gap:16px;padding:0 20px;font-size:20px;color:var(--ink2)}
+  .return svg{width:40px;height:40px;color:var(--purple);flex:none}
+  .return b{color:var(--purple)}
+  .pill{display:inline-block;font-size:17px;font-weight:650;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid #DCCCFB;color:var(--ink);margin-left:4px}
+
+  .ai{display:flex;flex-direction:column;gap:12px}
+  .ai-item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid #E5DAFB;border-radius:16px;padding:12px 14px}
+  .ai-item .badge{flex:none;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--purple),var(--blue));border-radius:10px;padding:6px 9px}
+  .ai-item b{display:block;font-size:21px;color:var(--ink)}
+  .ai-item span{display:block;font-size:18px;color:var(--ink2);margin-top:2px}
+  .ai-foot{font-size:17px;color:var(--mute);margin-top:2px}
+
+  .ladder{display:flex;flex-direction:column;gap:12px}
+  .rung{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+  .rung .lvl{text-align:center;border-radius:12px;padding:8px 0;color:#fff;font-weight:800;font-size:17px;line-height:1.2}
+  .rung .lvl small{display:block;font-size:14px;font-weight:600;opacity:.9}
+  .rung b{display:block;font-size:20px}
+  .rung span{display:block;font-size:17.5px;color:var(--ink2);line-height:1.3;margin-top:2px}
+  .g1{background:linear-gradient(135deg,#0891B2,#0EA5E9)} .g2{background:linear-gradient(135deg,#1D4ED8,#6D28D9)} .g3{background:linear-gradient(135deg,#6D28D9,#C026D3)}
+
+  /* ---------- row 3 ---------- */
+  .r3{display:grid;grid-template-columns:1.62fr 1fr;gap:22px}
+  .tl{display:flex;align-items:flex-start;position:relative;margin-top:4px}
+  .tl::before{content:"";position:absolute;left:28px;right:28px;top:20px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple),var(--green))}
+  .ph{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+  .ph .dot{width:42px;height:42px;border-radius:50%;background:#fff;border:4px solid var(--blue);display:flex;align-items:center;justify-content:center;color:var(--green)}
+  .ph .dot svg{width:22px;height:22px;stroke-width:3}
+  .ph b{font-size:17px;color:var(--mute);margin-top:8px;font-weight:800}
+  .ph span{font-size:18.5px;color:var(--ink);font-weight:600;line-height:1.2;margin-top:2px;max-width:150px}
+  .deploy{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+  .svc{display:flex;align-items:center;gap:10px;font-size:19px;color:var(--ink2)}
+  .svc b{color:var(--ink);font-weight:650}
+  .svc code{font-family:"Cascadia Code",Consolas,monospace;font-size:17px;background:#EEF2FA;border-radius:7px;padding:2px 8px;color:var(--navy)}
+  .cmd{grid-column:1/-1;font-family:"Cascadia Code",Consolas,monospace;font-size:17px;background:#0B1B3F;color:#C7D6FF;border-radius:10px;padding:8px 14px}
+  .cmd em{color:#7DD3FC;font-style:normal}
+
+  /* ---------- row 4 tech ---------- */
+  .tech{display:flex;align-items:center;gap:12px;height:66px;padding:0 6px}
+  .tech .lbl{font-size:19px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--mute);margin-right:10px;white-space:nowrap}
+  .bd{font-size:20px;font-weight:650;padding:9px 18px;border-radius:12px;background:#fff;border:1.5px solid var(--line);color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:9px;box-shadow:0 4px 12px rgba(20,40,107,.05)}
+  .bd::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c,#1D4ED8)}
+
+  /* ---------- outcomes ---------- */
+  .out{display:grid;grid-template-columns:1fr 520px;gap:22px;height:112px}
+  .ob{background:linear-gradient(90deg,#0B1B3F,#14286B 55%,#3B1F86);border-radius:22px;color:#fff;display:flex;align-items:center;gap:26px;padding:0 30px;box-shadow:0 16px 36px rgba(20,40,107,.25)}
+  .ob h2{font-size:25px;font-weight:800;white-space:nowrap;letter-spacing:.3px}
+  .ob h2 small{display:block;font-size:15px;color:#9FB4E8;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+  .ok{display:flex;flex-wrap:wrap;gap:8px 26px}
+  .ok span{font-size:19.5px;color:#E3EAFF;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .ok span::before{content:"✔";color:#4ADE80;font-weight:800}
+  .fut{border-radius:22px;border:2px dashed #F4B999;background:rgba(234,88,12,.05);padding:14px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .fut h2{font-size:21px;color:var(--orange);font-weight:800;display:flex;align-items:center;gap:10px}
+  .fut h2 svg{width:26px;height:26px}
+  .fut p{font-size:18px;color:var(--ink2);line-height:1.3}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="slide">
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-arch" viewBox="0 0 24 24"><rect x="2" y="3" width="7" height="6" rx="1.5"/><rect x="15" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M5.5 9v3h13V9M12 12v3"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v.3A3 3 0 0 0 4.5 9a3 3 0 0 0 .4 5.4A3 3 0 0 0 7 19.5 2.5 2.5 0 0 0 12 20V4.5A2.5 2.5 0 0 0 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 1 17 4.5v.3A3 3 0 0 1 19.5 9a3 3 0 0 1-.4 5.4A3 3 0 0 1 17 19.5a2.5 2.5 0 0 1-5 .5"/></symbol>
+    <symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 21h5v-5h5v-5h5V6h3"/><path d="M3 21V3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 40 24"><path d="M3 8h32M29 3l6 5-6 5"/><path d="M37 17H5M11 12l-6 5 6 5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 40 24"><path d="M3 12h32M29 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-gate" viewBox="0 0 24 24"><path d="M12 2 3 7v2h18V7z"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 21h18"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4s1.5-1 4-1 4.5 2 7 2 5-1 5-1v11s-2.5 1-5 1-4.5-2-7-2-4 1-4 1"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="depi">
+    <div class="depi-mark">DEPI</div>
+    <div class="depi-txt"><b>DEPI</b><span>Digital Egypt Pioneers Initiative</span></div>
+  </div>
+  <div class="track">
+    <small>Track</small>
+    <b id="track">Infrastructure &amp; Security — Vulnerability Analyst and Penetration Tester</b>
+  </div>
+  <div class="title">
+    <h1>Red<em>Prompt</em></h1>
+    <p>Open-world pentest training platform · <b>the city is the target</b> · real exploits, real in-game impact</p>
+  </div>
+  <div class="chips">
+    <span class="chip hot">Graduation Project · 25 Playable Labs</span>
+    <span class="chip">Web · Auth/API · Infrastructure · AI Red Teaming</span>
+  </div>
+</header>
+
+<!-- ================= ROW 1 : ROADMAP ================= -->
+<section class="r1">
+  <div class="card c-orange">
+    <div class="hd"><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div><h2>The Problem</h2><span class="n">01</span></div>
+    <ul class="k" style="color:var(--orange)">
+      <li><b>Flat challenge lists</b> detached from any world</li>
+      <li>Progress = <b>leaderboard points</b> only</li>
+      <li><b>Disconnected scenarios</b>, no story</li>
+    </ul>
+  </div>
+  <div class="arrow"><svg class="i"><use href="#i-arrow"/></svg></div>
+  <div class="card c-blue">
+    <div class="hd"><div class="ic"><svg class="i"><use href="#i-bulb"/></svg></div><h2>The Solution</h2><span class="n">02</span></div>
+    <ul class="k" style="color:var(--blue)">
+      <li>Browser <b>open-world game</b> = pentest range</li>
+      <li>Each building hosts a <b>real vulnerable web app</b></li>
+      <li>Exploits → <b>tangible in-game rewards</b></li>
+    </ul>
+  </div>
+  <div class="arrow"><svg class="i"><use href="#i-arrow"/></svg></div>
+  <div class="card c-purple">
+    <div class="hd"><div class="ic"><svg class="i"><use href="#i-route"/></svg></div><h2>Player Loop</h2><span class="n">03</span></div>
+    <div class="flow">
+      <div class="step"><i>1</i><span>Press <b>P</b> → in-game laptop</span></div>
+      <div class="step"><i>2</i><span><b>Open target</b> → private lab instance</span></div>
+      <div class="step"><i>3</i><span><b>Exploit</b> → submit flag / event key</span></div>
+      <div class="step"><i>4</i><span><b>Reward</b> in-game → next level opens</span></div>
+    </div>
+  </div>
+  <div class="arrow"><svg class="i"><use href="#i-arrow"/></svg></div>
+  <div class="card c-cyan">
+    <div class="hd"><div class="ic"><svg class="i"><use href="#i-layers"/></svg></div><h2>Core Features</h2><span class="n">04</span></div>
+    <ul class="k" style="color:var(--cyan)">
+      <li><b>25 labs</b> · M01→M20 chain + 4 branches</li>
+      <li>Laptop: <b>Targets · Brief · Session · Keys · Signal</b></li>
+      <li><b>XP ranks</b> &amp; hints that cost XP</li>
+      <li>One connected <b>story</b> across all labs</li>
+    </ul>
+  </div>
+  <div class="arrow"><svg class="i"><use href="#i-arrow"/></svg></div>
+  <div class="card c-green">
+    <div class="hd"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><h2>Security &amp; Isolation</h2><span class="n">05</span></div>
+    <ul class="k" style="color:var(--green)">
+      <li><b>Container per player</b> · no egress</li>
+      <li><b>Traefik</b> single gateway + ticket</li>
+      <li>Random flags, <b>stored as hash</b></li>
+      <li><b>HMAC + nonce</b> events · anti-cheat</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ROW 2 ================= -->
+<section class="r2">
+  <!-- Architecture -->
+  <div class="card c-blue">
+    <div class="hd"><div class="ic"><svg class="i"><use href="#i-arch"/></svg></div><h2>System Architecture</h2><span class="n">06</span></div>
+    <div class="arch">
+      <div class="node n-blue">
+        <h3><svg class="i si"><use href="#i-monitor"/></svg>Browser</h3>
+        <div class="sub">
+          <span><b>Game Client</b>Vite + WASM</span>
+          <span><b>Laptop Overlay</b>Web Components</span>
+          <span><b>Game Bridge</b>effects → RAM</span>
+        </div>
+      </div>
+      <div class="link"><svg class="i"><use href="#i-swap"/></svg><small>Web-<br>Socket</small></div>
+      <div class="node n-purple">
+        <h3><svg class="i si"><use href="#i-server"/></svg>Core <span style="font-weight:600;color:var(--mute);font-size:16px">:5050</span></h3>
+        <p>Fastify · auth · progression · keys · XP · story inbox · audit</p>
+        <div class="sub" style="margin-top:auto"><span><b>PostgreSQL</b>player state</span></div>
+      </div>
+      <div class="link"><svg class="i"><use href="#i-right"/></svg><small>start<br>stop · reset</small></div>
+      <div class="node n-cyan">
+        <h3><svg class="i si"><use href="#i-box"/></svg>Runtime <span style="font-weight:600;color:var(--mute);font-size:16px">:5070</span></h3>
+        <p>Docker orchestrator: one lab instance per player, unique host, auto-close after clear</p>
+        <span class="tag">DOCKER API</span>
+      </div>
+      <div class="link"><svg class="i"><use href="#i-right"/></svg><small>route</small></div>
+      <div class="node n-orange">
+        <h3><svg class="i si"><use href="#i-gate"/></svg>Traefik</h3>
+        <p>Only entry to labs · no exposed lab ports · one-time ticket required</p>
+        <span class="tag">GATEWAY</span>
+      </div>
+      <div class="link"><svg class="i"><use href="#i-right"/></svg><small>ticket</small></div>
+      <div class="node n-green">
+        <h3><svg class="i si"><use href="#i-cube"/></svg>Isolated Labs</h3>
+        <p>25 Node.js apps with real vulns · private network · bot sidecars</p>
+        <span class="tag">LAB-AGENT · HMAC</span>
+      </div>
+    </div>
+    <div class="return">
+      <svg class="i"><use href="#i-back"/></svg>
+      <span><b>Impact loop:</b> signed event → Core → Bridge →</span>
+      <span class="pill">money</span><span class="pill">weapon</span><span class="pill">vehicle</span><span class="pill">wanted level</span><span class="pill">zones</span><span class="pill">story</span>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div class="card c-purple">
+    <div class="hd"><div class="ic"><svg class="i"><use href="#i-brain"/></svg></div><h2>AI Red Teaming Labs</h2><span class="n">07</span></div>
+    <div class="ai">
+      <div class="ai-item"><span class="badge">M11</span><div><b>WARDEN AI Gatekeeper</b><span>Prompt injection · prompt leak · tool abuse</span></div></div>
+      <div class="ai-item"><span class="badge">M19</span><div><b>Bank AI Assistant</b><span>Excessive agency · cross-account transfers</span></div></div>
+      <div class="ai-item"><span class="badge">M25</span><div><b>Smart City Core Assistant</b><span>RAG / memory poisoning</span></div></div>
+      <div class="ai-foot">Vulnerability lives in the tool harness · shared Ollama LLM</div>
+    </div>
+  </div>
+
+  <!-- Ladder -->
+  <div class="card c-cyan">
+    <div class="hd"><div class="ic"><svg class="i"><use href="#i-stairs"/></svg></div><h2>Difficulty Ladder</h2><span class="n">08</span></div>
+    <div class="ladder">
+      <div class="rung"><div class="lvl g1">CH 1<small>M01–M10</small></div><div><b>Web Fundamentals</b><span>Info leak · IDOR · XSS · misconfig · logic flaws</span></div></div>
+      <div class="rung"><div class="lvl g2">CH 2<small>M11–M20</small></div><div><b>Auth, API &amp; AI</b><span>SQLi · OAuth · JWT · GraphQL · dependency confusion · smuggling</span></div></div>
+      <div class="rung"><div class="lvl g3">CH 3<small>M21–M25</small></div><div><b>Infrastructure &amp; Cloud</b><span>SSRF · OOB XXE · SSTI + prototype pollution · race condition</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROW 3 ================= -->
+<section class="r3">
+  <div class="card c-blue">
+    <div class="hd" style="margin-bottom:8px"><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><h2>Development Phases</h2><span class="n">09 · each phase gated before the next</span></div>
+    <div class="tl">
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P0</b><span>Contracts &amp; validator</span></div>
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P1</b><span>Core · DB · WebSocket</span></div>
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P2</b><span>Game Bridge</span></div>
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P3</b><span>Runtime &amp; isolation</span></div>
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P4</b><span>Victim bots &amp; sandbox</span></div>
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P5</b><span>Laptop overlay</span></div>
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P6</b><span>Lab CLI &amp; template</span></div>
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P7</b><span>First full chain</span></div>
+      <div class="ph"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><b>P8</b><span>Lab catalog · 25 built</span></div>
+    </div>
+  </div>
+  <div class="card c-orange">
+    <div class="hd" style="margin-bottom:10px"><div class="ic"><svg class="i"><use href="#i-rocket"/></svg></div><h2>Deployment</h2><span class="n">10 · Docker Desktop</span></div>
+    <div class="deploy">
+      <div class="svc"><b>Core</b><code>:5050</code><b style="margin-left:14px">Runtime</b><code>:5070</code></div>
+      <div class="svc"><b>Postgres</b><code>:5433</code><b style="margin-left:14px">Traefik</b><code>:80</code></div>
+      <div class="cmd"><em>start-demo.ps1</em> — one-command launcher for the full stack + game (Vite :5173)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROW 4 : TECH ================= -->
+<section class="tech">
+  <span class="lbl">Tech Stack</span>
+  <span class="bd" style="--c:#2563EB">TypeScript</span>
+  <span class="bd" style="--c:#15803D">Node.js 22</span>
+  <span class="bd" style="--c:#0B1B3F">Fastify</span>
+  <span class="bd" style="--c:#1D4ED8">PostgreSQL</span>
+  <span class="bd" style="--c:#0891B2">Docker</span>
+  <span class="bd" style="--c:#0EA5E9">Traefik v3</span>
+  <span class="bd" style="--c:#6D28D9">WebSocket</span>
+  <span class="bd" style="--c:#7C3AED">Vite + WebAssembly</span>
+  <span class="bd" style="--c:#EA580C">Web Components</span>
+  <span class="bd" style="--c:#CA8A04">pnpm</span>
+  <span class="bd" style="--c:#16A34A">Vitest</span>
+  <span class="bd" style="--c:#9333EA">Ollama</span>
+  <span class="bd" style="--c:#DC2626">HMAC-SHA256</span>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section class="out">
+  <div class="ob">
+    <h2><small>Deliverables</small>Project Outcomes</h2>
+    <div class="ok">
+      <span>Working training platform</span>
+      <span>25 Dockerized vulnerable labs</span>
+      <span>Automated exploit test per lab</span>
+      <span>Real-time game bridge</span>
+      <span>In-game laptop overlay</span>
+      <span>Lab CLI (new · validate · test)</span>
+      <span>Full documentation</span>
+      <span>3-minute live demo runbook</span>
+    </div>
+  </div>
+  <div class="fut">
+    <h2><svg class="i"><use href="#i-flag"/></svg>Future · Chapter 4 (M26–M30)</h2>
+    <p>Data poisoning · multi-agent privilege escalation · final confrontation with Smart City Core</p>
+  </div>
+</section>
+
+</div></div>
+<script>
+  // Scale the 2560x1440 slide to fit any window, centered.
+  function fit(){
+    const st=document.getElementById('stage');
+    const k=Math.min(innerWidth/2560, innerHeight/1440);
+    st.style.transform='translate('+((innerWidth-2560*k)/2)+'px,'+((innerHeight-1440*k)/2)+'px) scale('+k+')';
+  }
+  addEventListener('resize',fit); fit();
+  // Optional override: roadmap.html?track=Your%20Track
+  const t = new URLSearchParams(location.search).get('track');
+  if (t) document.getElementById('track').textContent = t;
+</script>
+</body>
+</html>

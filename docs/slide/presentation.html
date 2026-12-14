@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RedPrompt — DEPI Graduation Project</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root{
+    --ink:#0B1B3F; --ink2:#3B4A6B; --mute:#55617D;
+    --blue:#1D4ED8; --navy:#14286B; --purple:#6D28D9; --cyan:#0891B2; --orange:#EA580C; --green:#15803D;
+    --bg:#F3F5FA; --line:#DDE3EF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;color:var(--ink);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page;
+    padding:72px 96px 64px;display:flex;flex-direction:column;
+    background:radial-gradient(900px 480px at 95% -8%,rgba(109,40,217,.10),transparent 60%),
+               radial-gradient(800px 420px at -5% 108%,rgba(8,145,178,.10),transparent 60%),var(--bg)}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+  .kicker{font-size:20px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:var(--purple)}
+  .pg{font-size:20px;font-weight:700;color:var(--mute)}
+  h1{font-size:68px;line-height:1.05;font-weight:800;letter-spacing:-1px}
+  h1 em{font-style:normal;color:var(--purple)}
+  h2{font-size:34px;font-weight:750;margin-bottom:22px}
+  p.lead{font-size:30px;line-height:1.4;color:var(--ink2);max-width:1500px;margin-top:20px}
+  .grid{display:grid;gap:32px;margin-top:56px;align-items:start}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:rgba(255,255,255,.92);border:1.5px solid var(--line);border-radius:24px;padding:40px 40px 44px;
+    box-shadow:0 14px 34px rgba(20,40,107,.08);border-top:6px solid var(--blue)}
+  .c-purple{border-top-color:var(--purple)}.c-cyan{border-top-color:var(--cyan)}.c-orange{border-top-color:var(--orange)}.c-green{border-top-color:var(--green)}
+  ul{list-style:none;display:flex;flex-direction:column;gap:20px}
+  li{font-size:30px;line-height:1.35;color:var(--ink2);padding-left:26px;position:relative}
+  li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--purple);opacity:.45}
+  li b{color:var(--ink)}
+  code{font-family:"Cascadia Code",Consolas,monospace;font-size:.9em;background:#E8ECF6;padding:1px 8px;border-radius:6px}
+  table{width:100%;border-collapse:collapse;font-size:26px}
+  th{text-align:left;font-size:18px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);padding:10px 14px;border-bottom:2px solid var(--line)}
+  td{padding:18px 14px;border-bottom:1px solid var(--line);color:var(--ink2)}
+  td b{color:var(--ink)}
+  .pill{display:inline-block;font-size:18px;font-weight:700;padding:4px 14px;border-radius:999px;color:#fff}
+  .t1{background:var(--cyan)}.t2{background:var(--blue)}.t3{background:var(--purple)}
+  .flow{display:flex;align-items:stretch;gap:18px;margin-top:70px}
+  .step{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:40px 30px}
+  .step .n{width:48px;height:48px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;font-size:24px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .step b{display:block;font-size:30px;margin-bottom:12px}
+  .step span{font-size:25px;color:var(--ink2);line-height:1.35}
+  .arrow{align-self:center;font-size:40px;color:var(--mute)}
+  .big{font-size:120px;font-weight:800;line-height:1;color:var(--purple)}
+  .stat span{display:block;font-size:24px;color:var(--ink2);margin-top:8px}
+  .layer{display:flex;gap:22px;align-items:stretch}
+  .layer .lbl{width:210px;flex:none;font-size:20px;letter-spacing:3px;text-transform:uppercase;font-weight:800;color:var(--mute);display:flex;align-items:center}
+  .box{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:34px 28px}
+  .box b{display:block;font-size:30px;margin-bottom:8px}.box span{font-size:23px;color:var(--ink2)}
+  .down{text-align:center;color:var(--mute);font-size:24px;margin:22px 0 22px 232px}
+  /* title */
+  .title{justify-content:center;background:linear-gradient(135deg,#0B1B3F 0%,#14286B 45%,#3B1A7A 100%);color:#fff}
+  .title .kicker{color:#C4B5FD}
+  .title h1{font-size:132px;color:#fff;margin:24px 0}
+  .title h1 em{color:#C4B5FD}
+  .title p.lead{color:#D6DCF0;font-size:36px}
+  .title .meta{margin-top:70px;display:flex;gap:70px;font-size:24px;color:#B8C2E0}
+  .title .meta b{display:block;color:#fff;font-size:28px;margin-top:6px}
+  .img{flex:1;margin-top:24px;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+  .img img{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+</head>
+<body>
+
+<!-- 1 Title -->
+<section class="slide title">
+  <div class="kicker">DEPI Graduation Project · Infrastructure &amp; Security</div>
+  <h1>Red<em>Prompt</em></h1>
+  <p class="lead">A hands-on penetration-testing range: 25 real vulnerable systems, connected into one attack path, with the impact of every exploit made visible.</p>
+  <div class="meta">
+    <div>Track<b>Vulnerability Analyst &amp; Penetration Tester</b></div>
+    <div>Team<b>[Team member names]</b></div>
+  </div>
+</section>
+
+<!-- 2 Problem -->
+<section class="slide">
+  <div class="top"><div class="kicker">The problem</div><div class="pg">02</div></div>
+  <h1>Pentest practice is <em>disconnected</em> from how attacks really happen</h1>
+  <div class="grid g3">
+    <div class="card c-orange"><h2>Flat challenge lists</h2><ul><li>Each box is solved alone</li><li>No sense of how one weakness leads to the next</li></ul></div>
+    <div class="card c-orange"><h2>Points, not impact</h2><ul><li>Progress is a number on a leaderboard</li><li>Learners never see what an exploit actually changes</li></ul></div>
+    <div class="card c-orange"><h2>New attack surface missing</h2><ul><li>Few ranges cover applications built on LLMs</li><li>Prompt injection and excessive agency go untrained</li></ul></div>
+  </div>
+</section>
+
+<!-- 3 Solution -->
+<section class="slide">
+  <div class="top"><div class="kicker">The solution</div><div class="pg">03</div></div>
+  <h1>Every target is a <em>real web system</em>. Every exploit has an effect.</h1>
+  <p class="lead">Labs run as isolated containers. An open 3D city is the frame: learners travel to an organisation, attack its system from an in-game terminal, and see the result in the world.</p>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><b>Reach the target</b><span>Walk to the building; locked targets explain what to finish first</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">2</div><b>Open RP-TERM</b><span>Press P: missions, brief, lab browser, keys, inbox</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">3</div><b>Exploit</b><span>Recon, find the flaw, submit a flag or prove the impact</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">4</div><b>See the impact</b><span>XP, money, districts unlocked, next mission arrives</span></div>
+  </div>
+</section>
+
+<!-- 4 Labs -->
+<section class="slide">
+  <div class="top"><div class="kicker">The labs</div><div class="pg">04</div></div>
+  <h1><em>25</em> playable labs, each with an automated exploit test</h1>
+  <div class="grid g3">
+    <div class="card c-cyan"><h2><span class="pill t1">Tier 1</span> &nbsp;11 labs · Web fundamentals</h2><ul>
+      <li>Information disclosure, directory listing</li><li>IDOR, broken access control</li><li>Reflected and stored XSS (victim bot)</li><li>Misconfiguration, open redirect</li><li>Business logic, cookie tampering</li><li>SQL injection</li></ul></div>
+    <div class="card"><h2><span class="pill t2">Tier 2</span> &nbsp;6 labs · Auth, API &amp; AI</h2><ul>
+      <li>BFLA</li><li>JWT algorithm confusion</li><li>OAuth / SSO flaws</li><li>GraphQL batching</li><li>AI prompt injection &amp; prompt leakage</li><li>AI excessive agency</li></ul></div>
+    <div class="card c-purple"><h2><span class="pill t3">Tier 3</span> &nbsp;8 labs · Server-side &amp; infra</h2><ul>
+      <li>SSRF, XXE</li><li>SSTI + prototype pollution</li><li>Race condition + mass assignment</li><li>HTTP request smuggling</li><li>WebSocket authorisation</li><li>Dependency confusion, RAG poisoning</li></ul></div>
+  </div>
+</section>
+
+<!-- 5 AI -->
+<section class="slide">
+  <div class="top"><div class="kicker">AI red teaming</div><div class="pg">05</div></div>
+  <h1>The vulnerability lives in the <em>harness</em>, not the model</h1>
+  <p class="lead">Each AI lab is a real application around a local LLM (Ollama). The flaw is the application trusting the model's output, exactly as in production systems.</p>
+  <div class="grid g3">
+    <div class="card c-purple"><h2>Bridge Security Office AI</h2><ul><li><b>LLM01</b> indirect prompt injection</li><li><b>LLM07</b> system prompt leakage</li><li>Text from outside treated as instructions</li></ul></div>
+    <div class="card c-purple"><h2>Bank AI Assistant</h2><ul><li><b>LLM06</b> excessive agency</li><li>Tool-argument BOLA: the model picks the account</li><li>Rule enforced only in the prompt</li></ul></div>
+    <div class="card c-purple"><h2>Smart City Core AI</h2><ul><li><b>LLM08 / LLM04</b> retrieval without ACL</li><li>Poisoned knowledge feeds the assistant</li><li>Tier 3 capstone</li></ul></div>
+  </div>
+</section>
+
+<!-- 6 Architecture -->
+<section class="slide">
+  <div class="top"><div class="kicker">System architecture</div><div class="pg">06</div></div>
+  <h1>Three layers, one direction of trust</h1>
+  <div style="margin-top:36px">
+    <div class="layer"><div class="lbl">Client</div>
+      <div class="box"><b>Game client</b><span>Vite + WebAssembly</span></div>
+      <div class="box"><b>Game bridge</b><span>Applies effects, sends position only</span></div>
+      <div class="box"><b>RP-TERM overlay</b><span>TypeScript Web Components</span></div></div>
+    <div class="down">↕ WebSocket (session-bound)</div>
+    <div class="layer"><div class="lbl">Core</div>
+      <div class="box"><b>Game State Engine :5050</b><span>Fastify 5 · auth · progression · keys · XP · effects · story · audit</span></div>
+      <div class="box"><b>PostgreSQL</b><span>Single source of truth · 19 tables</span></div></div>
+    <div class="down">↕ start · stop · reset &nbsp;&nbsp;|&nbsp;&nbsp; signed events (HMAC + nonce)</div>
+    <div class="layer"><div class="lbl">Runtime</div>
+      <div class="box"><b>Lab Runtime :5070</b><span>Docker API · one instance per player</span></div>
+      <div class="box"><b>Traefik v3 gateway</b><span>Only entry to labs · ownership check</span></div>
+      <div class="box"><b>Isolated labs</b><span>25 apps + lab-agent sidecar · victim bots · Ollama</span></div></div>
+  </div>
+</section>
+
+<!-- 7 Security -->
+<section class="slide">
+  <div class="top"><div class="kicker">Platform security</div><div class="pg">07</div></div>
+  <h1>Labs are insecure on purpose. <em>The platform is not.</em></h1>
+  <div class="grid g2">
+    <div class="card c-green"><h2>Isolation</h2><ul>
+      <li>One container per player, private network, <b>no egress</b></li>
+      <li>Non-root, read-only, <code>cap-drop ALL</code>, <code>no-new-privileges</code>, optional gVisor</li>
+      <li>Each instance on its own subdomain; gateway returns 404 to non-owners</li></ul></div>
+    <div class="card c-green"><h2>Integrity</h2><ul>
+      <li>Flags unique per instance, <b>stored as hashes</b>, constant-time compare</li>
+      <li>Lab events signed by a separate sidecar: <b>HMAC-SHA256 + timestamp + nonce</b></li>
+      <li>Argon2id passwords · <code>HttpOnly</code> <code>SameSite=Strict</code> cookies</li>
+      <li>Append-only audit log for every state change</li></ul></div>
+  </div>
+</section>
+
+<!-- 8 Database -->
+<section class="slide">
+  <div class="top"><div class="kicker">Database design</div><div class="pg">08</div></div>
+  <h1>Ledgers, hashes and an <em>append-only audit</em></h1>
+  <div class="grid g2" style="grid-template-columns:1.25fr 1fr">
+    <div class="card"><table>
+      <tr><th>Group</th><th>Tables</th></tr>
+      <tr><td><b>Identity</b></td><td>users, sessions</td></tr>
+      <tr><td><b>Labs</b></td><td>labs, lab_keys, lab_instances, instance_flags</td></tr>
+      <tr><td><b>Scoring</b></td><td>progress, key_claims, xp_ledger, wallet_ledger, hints_revealed, achievements, user_achievements</td></tr>
+      <tr><td><b>Game &amp; story</b></td><td>player_state, effects_queue, inbox, reports</td></tr>
+      <tr><td><b>Security</b></td><td>audit_log, event_nonces</td></tr>
+    </table></div>
+    <div class="card c-purple"><h2>Design rules</h2><ul>
+      <li>Balance = <code>SUM(delta)</code>; corrections are reverse entries</li>
+      <li>A key is counted once: unique <code>(user_id, lab_key_id)</code></li>
+      <li>Statuses enforced by <code>CHECK</code> constraints</li>
+      <li>Audit and nonce tables have no FKs, so records outlive torn-down instances</li></ul></div>
+  </div>
+</section>
+
+<!-- 9 Roadmap -->
+<section class="slide" style="padding:40px 56px">
+  <div class="top" style="margin-bottom:0"><div class="kicker">Project roadmap</div><div class="pg">09</div></div>
+  <div class="img"><img src="roadmap.png" alt="RedPrompt project roadmap"></div>
+</section>
+
+<!-- 10 Outcomes -->
+<section class="slide">
+  <div class="top"><div class="kicker">Outcomes</div><div class="pg">10</div></div>
+  <h1>Delivered, tested, and ready to <em>extend</em></h1>
+  <div class="grid g4" style="flex:none;margin-top:50px">
+    <div class="card stat"><div class="big">25</div><span>Dockerised vulnerable labs</span></div>
+    <div class="card stat c-purple"><div class="big">3</div><span>AI red-teaming labs</span></div>
+    <div class="card stat c-cyan"><div class="big">9</div><span>Phases, each gated</span></div>
+    <div class="card stat c-green"><div class="big">19</div><span>Tables in the core schema</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:34px">
+    <div class="card"><h2>Engineering</h2><ul><li>Lab = folder + manifest; no core change</li><li>CLI: <code>lab new · validate · test</code></li><li>One-command launcher for the full stack</li></ul></div>
+    <div class="card c-orange"><h2>Next</h2><ul><li>Tier 4: critical systems and long chains</li><li>Instructor dashboard for report review</li><li>Hosted deployment for a full cohort</li></ul></div>
+  </div>
+</section>
+
+</body>
+</html>
