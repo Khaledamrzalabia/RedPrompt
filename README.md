@@ -4,7 +4,6 @@ RedPrompt is a hands-on penetration-testing range of 25 real, deliberately vulne
 
 **DEPI submission documents:** [docs/submission/](docs/submission/README.md) · **Presentation:** [docs/slide/RedPrompt-Presentation.pdf](docs/slide/RedPrompt-Presentation.pdf)
 
-> **Constraint:** Private repository only — do **not** publish the game source.
 
 ## Structure
 - `redprompt/` — Live TypeScript/Node 22 pnpm monorepo:

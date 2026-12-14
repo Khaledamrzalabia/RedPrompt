@@ -10,7 +10,7 @@ This analysis identifies who is affected by RedPrompt, what each group needs, an
 | **Instructors and mentors** | Guide learners and review their work | See who solved what, review reports, add new exercises quickly | `instructor` role, `reports` table with reviewer and feedback, audit log of every claim, lab CLI with a template |
 | **Platform administrators** | Run and maintain the range | Isolation, easy reset, observability, no secrets in code | Per-instance Docker networks, one-command reset, `audit_log`, secrets in `.env`, unified start script |
 | **DEPI evaluators** | Assess the graduation project | Evidence that the work matches the track competencies | Documentation set, source code, live demo, test suites for each lab |
-| **Project team** | Design, build and document the platform | Clear architecture, contracts that stop rework, fast lab authoring | Contracts fixed first (P0), lab-as-plugin design, phase gates, decision log |
+| **Project team** (Khaled Amr, Mohamed Khaled, Moaz Mohamed, Mostafa Eisa, Abdallah Farag, Asmaa Amr) | Design, build and document the platform | Clear architecture, contracts that stop rework, fast lab authoring | Contracts fixed first (P0), lab-as-plugin design, phase gates, decision log |
 | **Employers hiring penetration testers** | Indirect beneficiaries | Juniors who can test real applications and explain findings | Labs mapped to OWASP Top 10, API and LLM risks; key structure from recon to proven impact |
 | **Lab authors (future contributors)** | Extend the catalogue | A stable contract and tooling | `lab.yaml` contract, `lab-sdk` (`flag()`, `emit()`), `lab new / validate / test` |
 

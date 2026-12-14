@@ -1,6 +1,7 @@
 # RedPrompt: DEPI Submission
 
 **Track:** Infrastructure & Security, Vulnerability Analyst and Penetration Tester
+**Team:** RedPrompt (Khaled Amr, Mohamed Khaled, Moaz Mohamed, Mostafa Eisa, Abdallah Farag, Asmaa Amr)
 
 | Deliverable | Link |
 | --- | --- |

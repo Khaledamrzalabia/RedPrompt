@@ -18,7 +18,7 @@
 
 | Time | Scene | On screen | Voice-over (summary) |
 | --- | --- | --- | --- |
-| 0:00 – 0:20 | Title | Roadmap slide, track name, team names | RedPrompt is a hands-on penetration-testing range built for the Vulnerability Analyst and Penetration Tester track. |
+| 0:00 – 0:20 | Title | Roadmap slide, track name, team: Khaled Amr, Mohamed Khaled, Moaz Mohamed, Mostafa Eisa, Abdallah Farag, Asmaa Amr | RedPrompt is a hands-on penetration-testing range built for the Vulnerability Analyst and Penetration Tester track. |
 | 0:20 – 0:45 | Problem and idea | Roadmap slide, cards 01 to 03 | Most ranges are flat lists of unrelated boxes. RedPrompt connects 25 real vulnerable web systems into one attack path, and shows the impact of every exploit. |
 | 0:45 – 1:10 | Launcher and onboarding | Launcher → "Start to play" → cold-open (skip after a few seconds) → RP-TERM sign-in → inbox | One button to start. The story arrives in Arabic; the technical work stays in English. |
 | 1:10 – 2:20 | Lab 1, end to end | Walk to the first target → "not authorised" banner → breach sequence → hotel website opens full screen → find the forgotten backup → read the secret → submit the flag → reach the staff panel → HUD shows money and the next district unlocked | This is a real web server in its own container. The flag is unique to this player and checked on the server. The second key is not typed at all: the lab proves the impact and signs an event. |

@@ -1,7 +1,7 @@
 # RedPrompt: Project Planning
 
 **DEPI track:** Infrastructure & Security, Vulnerability Analyst and Penetration Tester
-**Team:** _[team member names and roles go here]_
+**Team:** RedPrompt (Khaled Amr, Mohamed Khaled, Moaz Mohamed, Mostafa Eisa, Abdallah Farag, Asmaa Amr)
 
 ## 1. Problem
 
@@ -68,7 +68,22 @@ Guiding rules, fixed before any code was written:
 
 Tiers are the difficulty tiers declared in each lab's `lab.yaml`. The roadmap slide groups the same 25 labs by story chapter (missions M01 to M10, M11 to M20, M21 to M25). The full list with each lab's target and category is in [04-ui-ux-design.md](04-ui-ux-design.md#lab-map) and in `redprompt/labs/*/lab.yaml`.
 
-## 7. Work breakdown and phases
+## 7. Team and responsibilities
+
+The team agreed on the idea and the full concept together. Lab design was then split by mission number, four labs per member in a fixed order. Each member chose and specified the vulnerabilities for their own labs and handed them to Khaled Amr for integration.
+
+| Member | Labs (mission numbers) | Additional responsibility |
+| --- | --- | --- |
+| Mohamed Khaled | M01 – M04 | Vulnerability design for his labs |
+| Moaz Mohamed | M05 – M08 | Vulnerability design for his labs |
+| Khaled Amr | M09 – M12 | Game integration: reverse engineering of the game client, effects bridge, Docker files for every lab, merging all labs into the final product |
+| Mostafa Eisa | M13 – M16 | Vulnerability design for his labs |
+| Abdallah Farag | M17 – M20 | Vulnerability design for his labs |
+| Asmaa Amr | M21 – M24 | Vulnerability design for her labs |
+
+All work was reviewed and refined together; no part of the product depends on one person alone.
+
+## 8. Work breakdown and phases
 
 Each phase had an exit gate that had to pass before the next one started.
 
@@ -84,7 +99,7 @@ Each phase had an exit gate that had to pass before the next one started.
 | P7 First chain | SQL injection lab chained to a bridge-control lab | Complete chain with effect and district unlock | Done |
 | P8 Remaining labs | Chapters 1 to 3 | Each lab passes validate and self-test | 25 labs done |
 
-## 8. Risks and mitigations
+## 9. Risks and mitigations
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
@@ -95,7 +110,7 @@ Each phase had an exit gate that had to pass before the next one started.
 | AI labs behave unpredictably | Unsolvable or trivially solved labs | Vulnerability is in the application harness, not the model; offline and scripted fallbacks for testing |
 | Game engine is closed (WebAssembly without source) | Limited in-world features | All teaching content lives in the overlay and labs; the city is used only for movement and effects |
 
-## 9. Roadmap
+## 10. Roadmap
 
 The project roadmap slide is in [`docs/slide/roadmap.png`](../slide/roadmap.png). Next steps after this release:
 
